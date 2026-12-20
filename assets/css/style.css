@@ -1023,3 +1023,12 @@ html[lang="ar"] .brand-name span { display: none; }
 html[lang="ar"] .main-nav a { padding: 9px 10px; font-size: 14.5px; }
 html[lang="ar"] .header-inner { gap: 10px; }
 @media (max-width: 1080px) { html[lang="ar"] .brand-name strong { font-size: 13px; max-width: 150px; } html[lang="ar"] .main-nav a { padding: 8px 7px; font-size: 13.5px; } }
+
+/* AR hero title wrap + tag wrap fixes */
+html[lang="ar"] .hero h1 .nw { white-space: normal; }
+html[lang="ar"] .hero h1 { line-height: 1.35; }
+html[lang="ar"] .tag, html[lang="ar"] .notice-tag { white-space: normal; text-align: center; }
+@media (max-width: 620px) {
+  .rp-title { font-size: 12.5px; max-width: 140px; }
+  html[lang="ar"] .hero h1 { font-size: clamp(23px, 6.6vw, 30px); }
+}
