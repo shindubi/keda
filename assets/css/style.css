@@ -324,7 +324,7 @@ html[lang="en"] .hero-lead { font-size: 17.5px; line-height: 1.8; }
   padding: 34px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
 }
 .greeting-aside img {
-  width: 108px; height: 108px; border-radius: 50%; object-fit: cover; object-position: center top;
+  width: 108px; height: 108px; border-radius: 50%; object-fit: cover; object-position: center 42%;
   border: 3px solid rgba(233, 201, 124, .75); background: #fff; margin-bottom: 12px;
 }
 .greeting-aside strong { font-size: 21px; font-weight: 800; letter-spacing: .04em; }
