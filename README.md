@@ -32,7 +32,7 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 추후 `www.ekeda.org` �
 ## 배포
 
 - 저장소: `shindubi/keda` (public)
-- 배포: GitHub Pages, `main` 브랜치 루트 → https://shindubi.github.io/keda/
+- 배포: GitHub Pages, `main` 브랜치 루트, 커스텀 도메인 https://www.ekeda.org/ (루트 `CNAME`)
 - 도메인 연결 시: 저장소 루트에 `CNAME`(`www.ekeda.org`) 추가 후 DNS 설정
 
 ## 자료 출처
