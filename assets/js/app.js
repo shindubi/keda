@@ -8,7 +8,7 @@
   var html = document.documentElement;
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
-  var currentLang = function () { return html.lang === 'en' ? 'en' : 'ko'; };
+  var currentLang = function () { return html.lang === 'en' ? 'en' : (html.lang === 'ar' ? 'ar' : 'ko'); };
 
   /* ---------------------------------------------------------------- Meta */
   var META = {
@@ -19,6 +19,10 @@
     en: {
       title: 'Korean-Egyptian Development Association (KEDA) | 한국-이집트발전협회',
       desc: 'Official website of the Korean-Egyptian Development Association (KEDA). Since 2015 KEDA has advanced private-sector economic cooperation between Korea and Egypt and supported Korean companies entering Egypt, the Middle East and Africa.'
+    },
+    ar: {
+      title: 'الجمعية الكورية المصرية للتنمية (KEDA) | Korean-Egyptian Development Association',
+      desc: 'الموقع الرسمي للجمعية الكورية المصرية للتنمية (KEDA). منذ تأسيسها عام 2015 تعزز الجمعية التعاون الاقتصادي بين كوريا ومصر وتدعم الشركات الكورية في دخول مصر والشرق الأوسط وأفريقيا.'
     }
   };
   var metaDesc = $('#metaDesc');
@@ -26,44 +30,53 @@
   /* ---------------------------------------------------------------- i18n */
   function applyImageAlts() {
     var lang = currentLang();
+    var tr = (lang === 'ar' && window.KEDA_AR) ? function (s) { return window.KEDA_AR.translate(s); } : function (s) { return s; };
     $$('img[data-alt-ko]').forEach(function (img) {
-      var v = img.getAttribute(lang === 'ko' ? 'data-alt-ko' : 'data-alt-en');
-      if (v) img.alt = v;
+      var v = img.getAttribute(lang === 'en' ? 'data-alt-en' : 'data-alt-ko');
+      if (v) img.alt = lang === 'ar' ? tr(v) : v;
     });
     // aria labels / captions that live in buttons
     $$('.g-item').forEach(function (btn) {
-      btn.setAttribute('aria-label', lang === 'ko' ? '사진 확대 보기' : 'Enlarge photo');
+      btn.setAttribute('aria-label', lang === 'ko' ? '사진 확대 보기' : (lang === 'ar' ? (window.KEDA_AR ? window.KEDA_AR.translate('사진 확대 보기') : 'تكبير الصورة') : 'Enlarge photo'));
     });
     var menuBtn = $('#menuBtn');
-    if (menuBtn) menuBtn.setAttribute('aria-label', lang === 'ko' ? '메뉴 열기' : 'Open menu');
+    if (menuBtn) menuBtn.setAttribute('aria-label', lang === 'ko' ? '메뉴 열기' : (lang === 'ar' ? 'فتح القائمة' : 'Open menu'));
     var modalClose = $('.modal-close');
-    if (modalClose) modalClose.setAttribute('aria-label', lang === 'ko' ? '닫기' : 'Close');
-    var lbClose = $('#lbClose'); if (lbClose) lbClose.setAttribute('aria-label', lang === 'ko' ? '닫기' : 'Close');
-    var lbPrev = $('#lbPrev'); if (lbPrev) lbPrev.setAttribute('aria-label', lang === 'ko' ? '이전 사진' : 'Previous photo');
-    var lbNext = $('#lbNext'); if (lbNext) lbNext.setAttribute('aria-label', lang === 'ko' ? '다음 사진' : 'Next photo');
+    if (modalClose) modalClose.setAttribute('aria-label', lang === 'ko' ? '닫기' : (lang === 'ar' ? 'إغلاق' : 'Close'));
+    var lbClose = $('#lbClose'); if (lbClose) lbClose.setAttribute('aria-label', lang === 'ko' ? '닫기' : (lang === 'ar' ? 'إغلاق' : 'Close'));
+    var lbPrev = $('#lbPrev'); if (lbPrev) lbPrev.setAttribute('aria-label', lang === 'ko' ? '이전 사진' : (lang === 'ar' ? 'الصورة السابقة' : 'Previous photo'));
+    var lbNext = $('#lbNext'); if (lbNext) lbNext.setAttribute('aria-label', lang === 'ko' ? '다음 사진' : (lang === 'ar' ? 'الصورة التالية' : 'Next photo'));
   }
 
   function setLang(lang) {
-    lang = lang === 'en' ? 'en' : 'ko';
+    lang = (lang === 'en' || lang === 'ar') ? lang : 'ko';
     html.lang = lang;
+    html.dir = (lang === 'ar') ? 'rtl' : 'ltr';
     try { localStorage.setItem('keda-lang', lang); } catch (e) {}
-    var koBtn = $('#langKo'), enBtn = $('#langEn');
+    var koBtn = $('#langKo'), enBtn = $('#langEn'), arBtn = $('#langAr');
     if (koBtn && enBtn) {
       koBtn.classList.toggle('active', lang === 'ko');
       enBtn.classList.toggle('active', lang === 'en');
       koBtn.setAttribute('aria-pressed', lang === 'ko' ? 'true' : 'false');
       enBtn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
     }
+    if (arBtn) {
+      arBtn.classList.toggle('active', lang === 'ar');
+      arBtn.setAttribute('aria-pressed', lang === 'ar' ? 'true' : 'false');
+    }
+    if (window.KEDA_AR) window.KEDA_AR.apply(lang);
     document.title = META[lang].title;
     if (metaDesc) metaDesc.setAttribute('content', META[lang].desc);
     applyImageAlts();
     if (modalKey) renderModal(modalKey);
     if (lightboxIndex >= 0) renderLightbox();
+    try { document.dispatchEvent(new CustomEvent('keda-langchange', { detail: { lang: lang } })); } catch (e) {}
   }
 
-  var koBtn = $('#langKo'), enBtn = $('#langEn');
+  var koBtn = $('#langKo'), enBtn = $('#langEn'), arBtn = $('#langAr');
   if (koBtn) koBtn.addEventListener('click', function () { setLang('ko'); });
   if (enBtn) enBtn.addEventListener('click', function () { setLang('en'); });
+  if (arBtn) arBtn.addEventListener('click', function () { setLang('ar'); });
 
   /* ---------------------------------------------------------------- Header */
   var header = $('#siteHeader');
@@ -95,7 +108,7 @@
 
   /* Active nav highlight */
   var navLinks = $$('#mainNav a');
-  var sections = ['about', 'activities', 'media', 'members', 'contact'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var sections = ['about', 'notices', 'activities', 'media', 'members', 'contact'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
   if ('IntersectionObserver' in window && sections.length) {
     var navObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -140,7 +153,7 @@
   });
 
   /* ================================================================ Modals */
-  var MODALS = {
+  var MODALS = Object.assign(window.KEDA_EXTRA_MODALS || {}, {
 
     /* -------- President's message (2024 New Year) -------- */
     'greeting': {
@@ -578,7 +591,7 @@
         `
       }
     }
-  };
+  });
 
   /* --------- Modal engine --------- */
   var modal = $('#modal'), modalKicker = $('#modalKicker'), modalTitle = $('#modalTitle'), modalBody = $('#modalBody');
@@ -588,9 +601,20 @@
     var data = MODALS[key];
     if (!data) return;
     var lang = currentLang();
-    modalKicker.textContent = data.kicker[lang] || '';
-    modalTitle.textContent = data.title[lang] || '';
-    modalBody.innerHTML = data.body[lang] || '';
+    var pick = function (obj) {
+      if (!obj) return '';
+      if (obj[lang]) return obj[lang];
+      if (lang === 'ar' && obj.en) return obj.en;
+      return obj.ko || obj.en || '';
+    };
+    modalKicker.textContent = pick(data.kicker);
+    modalTitle.textContent = pick(data.title);
+    var body = pick(data.body);
+    if (lang === 'ar' && data.body && !data.body.ar) {
+      body = '<p class="m-note" dir="rtl" style="text-align:right">التفاصيل الكاملة أدناه باللغة الإنجليزية.</p>' + body;
+    }
+    modalBody.innerHTML = body;
+    modalBody.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     modalBody.scrollTop = 0;
   }
 

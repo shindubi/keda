@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" dir="ltr" data-theme="ivory">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,10 +28,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/img/logo-small.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Serif+KR:wght@600;700;800;900&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261220c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Serif+KR:wght@600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=20261220d">
 <script>
-(function(){var d=document.documentElement;d.classList.add('js');try{var l=localStorage.getItem('keda-lang');if(l==='en'){d.lang='en';}}catch(e){}})();
+(function(){var d=document.documentElement;d.classList.add('js');try{var l=localStorage.getItem('keda-lang');if(l==='en'||l==='ar'){d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';}var t=localStorage.getItem('keda-theme');if(t){d.setAttribute('data-theme',t);}}catch(e){}})();
 </script>
 <script type="application/ld+json">
 {
@@ -69,15 +69,23 @@
 
     <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
       <a href="#about"><span class="only-ko">협회 소개</span><span class="only-en">About KEDA</span></a>
+      <a href="#notices"><span class="only-ko">공지사항</span><span class="only-en">Notices</span></a>
       <a href="#activities"><span class="only-ko">주요 활동</span><span class="only-en">Activities</span></a>
       <a href="#media"><span class="only-ko">영상·보도</span><span class="only-en">Video &amp; Press</span></a>
       <a href="#members"><span class="only-ko">회원·가입</span><span class="only-en">Membership</span></a>
       <a href="#contact"><span class="only-ko">문의</span><span class="only-en">Contact</span></a>
     </nav>
 
+    <div class="theme-switcher" role="group" aria-label="화면 테마 선택">
+      <button type="button" class="theme-dot ivory active" data-theme-btn="ivory" aria-label="아이보리 피라미드 테마" aria-pressed="true" title="Ivory &amp; Pyramid Gold"></button>
+      <button type="button" class="theme-dot nile" data-theme-btn="nile" aria-label="스카이 화이트 나일 블루 테마" aria-pressed="false" title="Sky White &amp; Nile Blue"></button>
+      <button type="button" class="theme-dot sage" data-theme-btn="sage" aria-label="세이지 미스트 에메랄드 테마" aria-pressed="false" title="Sage Mist &amp; Emerald"></button>
+    </div>
+
     <div class="lang-toggle" role="group" aria-label="언어 선택 / Language">
       <button type="button" id="langKo" class="active" aria-pressed="true" lang="ko">KO</button>
       <button type="button" id="langEn" aria-pressed="false" lang="en">EN</button>
+      <button type="button" id="langAr" aria-pressed="false" lang="ar">AR</button>
     </div>
 
     <button type="button" class="menu-btn" id="menuBtn" aria-controls="mainNav" aria-expanded="false" aria-label="메뉴 열기">
@@ -382,6 +390,14 @@
             <p class="only-en">BUC scholarships, support for eco-friendly poultry farms, free surgery at Al-Azhar Specialized Hospital, and MOUs with AOI and four other partners.</p>
           </div>
         </li>
+        <li class="tl-item is-key">
+          <div class="tl-year">2018. 10 ~ 12</div>
+          <div class="tl-body">
+            <h4 class="only-ko">이집트 첫 계약(1호)·AOI 공식 파트너십·룩소르 포럼·알-아자르 무료 수술</h4><h4 class="only-en">First contract in Egypt, AOI partnership, Luxor Forum and Al-Azhar free surgery</h4>
+            <p class="only-ko">합작투자(JV) 생산공장 계약을 시작으로 AOI(아랍산업기구)와 6개 참가업체 전원이 MOU를 체결했습니다. 룩소르 아랍·아프리카 포럼에서 협회 활동을 발표하고, 알-아자르 대학 특수병원에서 어린이 무료 수술 봉사를 열었으며, 엘시시 대통령이 방문한 방산전시장(EDEX)에도 참가했습니다.</p>
+            <p class="only-en">Starting with a joint-venture production plant contract, all six participating firms signed MOUs with AOI. KEDA presented its work at the Arab-African Forum in Luxor, opened free children's surgery at Al-Azhar University Specialized Hospital, and took part in the Egypt Defence Expo (EDEX) visited by President el-Sisi.</p>
+          </div>
+        </li>
         <li class="tl-item">
           <div class="tl-year">2019. 1. 18</div>
           <div class="tl-body">
@@ -414,6 +430,110 @@
             <p class="only-en">KEDA hosted the Governor of Gyeongbuk for a briefing on Egypt's Suez industrial zone.</p>
           </div>
         </li>
+        <li class="tl-item is-key">
+          <div class="tl-year">2023. 4 ~ 5</div>
+          <div class="tl-body">
+            <h4 class="only-ko">철도·인프라 협력 — 이스턴R&amp;E MOA, 경인기술 MOU</h4><h4 class="only-en">Rail and infrastructure — Eastern R&amp;E MOA and Kyungin Technology MOU</h4>
+            <p class="only-ko">이스턴R&amp;E가 이집트 철도개선사업 MOA(4월)를, 경인기술이 룩소르–아스완 철도신호체계 개선사업 MOU(5월)를 각각 체결하며 인프라 분야 협력을 넓혔습니다.</p>
+            <p class="only-en">Eastern R&amp;E signed an MOA for Egypt's railway improvement programme (April) and Kyungin Technology an MOU for the Luxor–Aswan signalling upgrade (May), widening cooperation in infrastructure.</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-year">2023. 8</div>
+          <div class="tl-body">
+            <h4 class="only-ko">인천경영자총연합회 업무협약(MOU)</h4><h4 class="only-en">MOU with the Incheon Employers Federation</h4>
+            <p class="only-ko">인천경영자총연합회와 업무협약을 체결하고 국내 기업의 이집트 진출 공동 지원에 나섰습니다.</p>
+            <p class="only-en">Signed an MOU with the Incheon Employers Federation to jointly support Korean firms entering Egypt.</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-year">2024. 3</div>
+          <div class="tl-body">
+            <h4 class="only-ko">KEDA·6223미래포럼 주관 울산 지역 단체 출장</h4><h4 class="only-en">Ulsan regional delegation with the 6223 Future Forum</h4>
+            <p class="only-ko">협회 임원진이 6223미래포럼과 함께 울산 지역 기업·기관을 방문해 이집트 진출 협력 방안을 논의했습니다.</p>
+            <p class="only-en">KEDA officers and the 6223 Future Forum visited Ulsan companies and institutions to discuss entry into Egypt.</p>
+          </div>
+        </li>
+        <li class="tl-item is-key">
+          <div class="tl-year">2024. 5</div>
+          <div class="tl-body">
+            <h4 class="only-ko">이집트 경제문화시장개척단 파견</h4><h4 class="only-en">Egypt economic and cultural trade mission</h4>
+            <p class="only-ko">5박 6일 일정으로 이집트 대통령실·수에즈경제특구청·카이로주·El Sewedy 그룹·알-아흐람을 방문해 한국 산업단지 조성과 기업 간 MOU를 논의했습니다.</p>
+            <p class="only-en">On a six-day mission KEDA visited the Presidential Office, the Suez Canal Economic Zone, Cairo Governorate, El Sewedy Group and Al-Ahram to discuss a Korean industrial zone and business MOUs.</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-year">2024. 7</div>
+          <div class="tl-body">
+            <h4 class="only-ko">(사)한국예총 MOU · 엘시시 대통령 평전 제작 착수</h4><h4 class="only-en">MOU with the Korean Federation of Arts and Culture Associations; el-Sisi biography begins</h4>
+            <p class="only-ko">(사)한국예술문화단체총연합회(한국예총)와 업무협약을 체결하고, 엘시시 이집트 대통령 평전 제작 논의를 본격화했습니다.</p>
+            <p class="only-en">KEDA signed an MOU with the Korean Federation of Arts and Culture Associations (KFAA) and launched work on a biography of President Abdel Fattah el-Sisi.</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-year">2024. 9 ~ 10</div>
+          <div class="tl-body">
+            <h4 class="only-ko">알-아흐람 회장단·편집장 교류, 주한이집트대사관 방문, 청주대 특강</h4><h4 class="only-en">Al-Ahram exchanges, Egyptian Embassy visit and Cheongju University lecture</h4>
+            <p class="only-ko">이집트 최대 일간지 알-아흐람의 모하메드 사브린 편집장이 내한해 평전 준비위원회와 만났고, 협회 임원진은 주한이집트대사관을 방문했습니다. 12월에는 강웅식 회장이 청주대학교 학군단에서 특강했습니다.</p>
+            <p class="only-en">Al-Ahram editor Mohamed Sabreen visited Korea to meet the biography committee, KEDA officers called at the Egyptian Embassy in Seoul, and in December President Kang lectured to ROTC cadets at Cheongju University.</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-year">2025. 2</div>
+          <div class="tl-body">
+            <h4 class="only-ko">한-이집트 수교 30주년 준비 · KINSA VIP 강연</h4><h4 class="only-en">Preparations for the 30th anniversary of Korea–Egypt ties; KINSA VIP lecture</h4>
+            <p class="only-ko">엘시시 대통령 평전 최종 감수와 수교 30주년 기념사업을 본격 추진하고, 한국안보문제연구소(KINSA) VIP 초빙강연에 참석했습니다.</p>
+            <p class="only-en">Final editorial review of the el-Sisi biography and preparations for the 30th anniversary of diplomatic relations, alongside a VIP lecture at the Korea Institute for National Security Affairs (KINSA).</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-year">2025. 4. 30</div>
+          <div class="tl-body">
+            <h4 class="only-ko">한-이집트 수교 30주년</h4><h4 class="only-en">30th anniversary of Korea–Egypt diplomatic relations</h4>
+            <p class="only-ko">수교 30주년을 맞아 한-이집트 경제문화 협력 프로그램을 이어갔습니다.</p>
+            <p class="only-en">Marking 30 years of diplomatic ties, KEDA continued its Korea–Egypt economic and cultural cooperation programmes.</p>
+          </div>
+        </li>
+        <li class="tl-item is-key">
+          <div class="tl-year">2025. 7</div>
+          <div class="tl-body">
+            <h4 class="only-ko">하드후드 전 주지사 방한 · 제58차 이집트 방문단</h4><h4 class="only-en">Former Governor Haddoud visits Korea; 58th delegation to Egypt</h4>
+            <p class="only-ko">하드후드 전 주지사가 5박 7일간 방한해 기업·기관과 만났고, 제58차 방문단(EDENA·BEK 그룹 등)이 카이로에서 AOI·대통령 고문실을 방문했습니다. 7월 30일 강 회장은 '존경받는 나라 만들기 국민운동본부' 이집트지원 본부장으로 위촉되었습니다.</p>
+            <p class="only-en">Former Governor Haddoud spent five nights in Korea meeting companies and institutions, while the 58th delegation (EDENA, BEK Group and others) met AOI and the Presidential Advisory Office in Cairo. On 30 July President Kang was named head of the Egypt support division of the National Movement for a Respected Nation.</p>
+          </div>
+        </li>
+        <li class="tl-item is-key">
+          <div class="tl-year">2025. 9</div>
+          <div class="tl-body">
+            <h4 class="only-ko">이브라힘 마흐렙 전 총리 방한 — WKF·수교 30주년 행사·평전 출판기념회</h4><h4 class="only-en">Former Prime Minister Ibrahim Mahlab in Korea — WKF, 30th-anniversary events and biography launch</h4>
+            <p class="only-ko">마흐렙 전 이집트 총리가 1주간 방한해 2025 세계지식포럼(WKF) 키노트, 고려대 중동이슬람센터 공동 한-이집트 수교 30주년 기념행사, 엘시시 대통령 전기 출판기념회에 참석했습니다.</p>
+            <p class="only-en">Former Prime Minister Mahlab spent a week in Korea for the keynote of the 2025 World Knowledge Forum, the Korea–Egypt 30th-anniversary event co-hosted with Korea University's Middle East and Islamic Centre, and the launch of the el-Sisi biography.</p>
+          </div>
+        </li>
+        <li class="tl-item is-key">
+          <div class="tl-year">2025. 12</div>
+          <div class="tl-body">
+            <h4 class="only-ko">AOI·삼광 MOU, EDENA 계약 체결</h4><h4 class="only-en">AOI–Samgwang MOU and EDENA contract</h4>
+            <p class="only-ko">방산·수출 분야에서 AOI·삼광 MOU와 EDENA 계약이 체결되어 실질적인 결실을 맺었습니다(현장 영상 아카이브).</p>
+            <p class="only-en">In defence and exports KEDA partners concluded the AOI–Samgwang MOU and the EDENA contract, turning cooperation into tangible results (see video archive).</p>
+          </div>
+        </li>
+        <li class="tl-item is-key">
+          <div class="tl-year">2026. 1. 3</div>
+          <div class="tl-body">
+            <h4 class="only-ko">KEDA·AGLC 법률지원 서비스 업무협약(MOU) 체결</h4><h4 class="only-en">KEDA–AGLC legal services MOU signed</h4>
+            <p class="only-ko">서울 중소기업진흥회(KASMI)에서 이집트 법률사무소 AGLC(Asem Gad 대표)와 법률 지원 서비스 업무협약을 체결하고, 1월 9일 AGLC 카이로 사무소에서 협약서를 교환했습니다.</p>
+            <p class="only-en">At KASMI in Seoul, KEDA signed an MOU for legal support services with Egyptian law firm AGLC (Founder Asem Gad); the agreements were exchanged at AGLC's Cairo office on 9 January.</p>
+          </div>
+        </li>
+        <li class="tl-item is-key">
+          <div class="tl-year">2026. 1. 8</div>
+          <div class="tl-body">
+            <h4 class="only-ko">'25 이집트사업 성과분석 &amp; '26 사업계획 회의</h4><h4 class="only-en">2025 Egypt review and 2026 business plan meeting</h4>
+            <p class="only-ko">2025년 이집트 사업 성과를 분석하고 2026년 사업계획을 수립하는 임원 회의를 개최했습니다.</p>
+            <p class="only-en">KEDA officers reviewed the association's 2025 results in Egypt and set out the 2026 business plan.</p>
+          </div>
+        </li>
       </ol>
     </div>
 
@@ -424,48 +544,160 @@
         <h3 class="only-ko">조직도</h3>
         <h3 class="only-en">Organization</h3>
       </div>
-      <div class="org-grid reveal">
-        <figure class="org-figure">
-          <img src="assets/img/org-chart.jpg" width="1296" height="719" alt="한국-이집트발전협회 조직도" loading="lazy">
-          <figcaption>
-            <span class="only-ko">KEDA 조직도 (2018년 기준)</span>
-            <span class="only-en">KEDA organization chart (as of 2018)</span>
-          </figcaption>
-        </figure>
-        <div class="org-info">
-          <h4 class="only-ko">조직 구성</h4><h4 class="only-en">How we are organised</h4>
-          <ul class="org-list">
-            <li><span class="only-ko"><strong>총회 · 이사회</strong> — 협회의 최고 의사결정 기구</span><span class="only-en"><strong>General Assembly &amp; Board</strong> — the association's supreme decision-making bodies</span></li>
-            <li><span class="only-ko"><strong>회장 강웅식</strong> — 협회 대표</span><span class="only-en"><strong>President Kang Woong-sik</strong> — chief representative of KEDA</span></li>
-            <li><span class="only-ko"><strong>부회장 신대균</strong></span><span class="only-en"><strong>Vice President Shin Dae-kyun</strong></span></li>
-            <li><span class="only-ko"><strong>사무총장 유순환</strong> — 사무국 총괄</span><span class="only-en"><strong>Secretary General Yoo Soon-hwan</strong> — head of the secretariat</span></li>
-            <li><span class="only-ko"><strong>자문단 · 부회장단, 감사 · 자문위원단</strong> — 운영 자문과 감사</span><span class="only-en"><strong>Advisory council, vice presidents, auditors and advisors</strong></span></li>
-            <li><span class="only-ko"><strong>국제협력실 · 전략기획실 · 대외협력실 · 사업관리실 · 사무국</strong></span><span class="only-en"><strong>International Cooperation, Strategic Planning, External Relations, Project Management and the Secretariat</strong></span></li>
-            <li><span class="only-ko"><strong>KEDA Egypt</strong> — 현지 협력 조직 (회장 하산 엘 칼라 · BUC 대학 이사장)</span><span class="only-en"><strong>KEDA Egypt</strong> — local partner organization (President Hassan El Kalla, Chairman of Badr University in Cairo)</span></li>
-          </ul>
-
-          <div class="profile-card">
-            <h4 class="only-ko">협회장 약력 — 강웅식</h4>
-            <h4 class="only-en">President's profile — Kang Woong-sik</h4>
-            <ul class="only-ko">
-              <li>육군사관학교 37기 (1981년 임관), 영국 왕립육군대학 졸업(1991)</li>
-              <li>미국 Troy State University 경영학 석사(2000), 영국 왕립국방전략연구소(RUSI) 연구원(2003)</li>
-              <li>방위사업청 전차사업팀장·청장 군사보좌관(2010), 육군대령 전역(2013. 3)</li>
-              <li>서울글로벌텍 대표이사(2013~), 한국-이집트발전협회 회장(2015~)</li>
-              <li>BUC 대학 초빙교수(2016), 서울과학종합대학원대학교 특임교수(2018. 12)</li>
-            </ul>
-            <ul class="only-en">
-              <li>ROK Military Academy, 37th class (commissioned 1981); Royal British Army Staff College (1991)</li>
-              <li>MSA, Troy State University, USA (2000); Research Fellow, Royal United Services Institute, UK (2003)</li>
-              <li>Tank Program Team Leader and Military Aide to the Commissioner, DAPA (2010); retired as Colonel, ROK Army (March 2013)</li>
-              <li>President &amp; CEO, Seoul Global Tech (2013–); President, KEDA (2015–)</li>
-              <li>Visiting Professor, Badr University in Cairo (2016); Distinguished Professor, aSSIST (Dec 2018)</li>
-            </ul>
+      <div class="orgchart reveal" role="group" aria-label="KEDA 조직도">
+        <div class="org-tier org-tier-1">
+          <div class="org-node node-governance">
+            <span class="node-role"><span class="only-ko">총회 · 이사회</span><span class="only-en">General Assembly &amp; Board</span></span>
+            <span class="node-sub"><span class="only-ko">최고 의사결정 기구</span><span class="only-en">Supreme decision-making body</span></span>
+          </div>
+        </div>
+        <div class="org-connector" aria-hidden="true"></div>
+        <div class="org-tier org-tier-2">
+          <div class="org-node node-honorary">
+            <span class="node-role"><span class="only-ko">명예회장단 · 자문 · 감사</span><span class="only-en">Honorary Presidents · Advisors · Auditors</span></span>
+            <span class="node-sub"><span class="only-ko">이희범 · 주봉노 · 이브라힘 마흐렙 외</span><span class="only-en">Lee Hee-beom · Joo Bong-ro · Ibrahim Mahlab and others</span></span>
+          </div>
+          <div class="org-node node-president primary">
+            <img src="assets/img/president.png" width="64" height="64" alt="강웅식 회장" loading="lazy">
+            <span class="node-role"><span class="only-ko">회장</span><span class="only-en">President</span></span>
+            <strong>강웅식</strong>
+            <span class="node-sub"><span class="only-ko">서울글로벌텍 대표이사</span><span class="only-en">President &amp; CEO, Seoul Global Tech</span></span>
+          </div>
+          <div class="org-node node-partner">
+            <span class="node-role"><span class="only-ko">이집트 협력기구</span><span class="only-en">Partner in Egypt</span></span>
+            <strong>KEDA Egypt</strong>
+            <span class="node-sub"><span class="only-ko">하산 엘 칼라 · BUC 대학 이사장</span><span class="only-en">Hassan El Kalla · Chairman, Badr University in Cairo</span></span>
+          </div>
+        </div>
+        <div class="org-connector" aria-hidden="true"></div>
+        <div class="org-tier org-tier-3">
+          <div class="org-node node-lead">
+            <span class="node-role"><span class="only-ko">부회장</span><span class="only-en">Vice President</span></span>
+            <strong>신대균</strong>
+            <span class="node-sub"><span class="only-ko">협회 운영 · 대외 협력 총괄</span><span class="only-en">Operations and external relations</span></span>
+          </div>
+          <div class="org-node node-lead">
+            <span class="node-role"><span class="only-ko">사무총장</span><span class="only-en">Secretary General</span></span>
+            <strong>유순환</strong>
+            <span class="node-sub"><span class="only-ko">사무국 총괄</span><span class="only-en">Head of the Secretariat</span></span>
+          </div>
+        </div>
+        <div class="org-connector" aria-hidden="true"></div>
+        <div class="org-tier org-tier-4 org-branches">
+          <div class="org-branch">
+            <strong><span class="only-ko">국제협력실</span><span class="only-en">International Cooperation</span></strong>
+            <span><span class="only-ko">정부·기관·대학 네트워크</span><span class="only-en">Government, institution and university liaisons</span></span>
+          </div>
+          <div class="org-branch">
+            <strong><span class="only-ko">전략기획실</span><span class="only-en">Strategic Planning</span></strong>
+            <span><span class="only-ko">사업 발굴 · 정책·시장 연구</span><span class="only-en">Project sourcing, policy and market studies</span></span>
+          </div>
+          <div class="org-branch">
+            <strong><span class="only-ko">대외협력실</span><span class="only-en">External Relations</span></strong>
+            <span><span class="only-ko">회원·언론·국내 협력</span><span class="only-en">Members, media and domestic partnerships</span></span>
+          </div>
+          <div class="org-branch">
+            <strong><span class="only-ko">사업관리실</span><span class="only-en">Project Management</span></strong>
+            <span><span class="only-ko">MOU·계약·실행 지원</span><span class="only-en">MOU, contract and delivery support</span></span>
+          </div>
+          <div class="org-branch">
+            <strong><span class="only-ko">사무국</span><span class="only-en">Secretariat</span></strong>
+            <span><span class="only-ko">운영 · 총회 · 회원관리</span><span class="only-en">Administration, assembly and membership</span></span>
+          </div>
+        </div>
+        <div class="org-partners">
+          <span class="partners-label"><span class="only-ko">이집트 · 글로벌 파트너 네트워크</span><span class="only-en">Egypt and global partner network</span></span>
+          <div class="partner-chips">
+            <span>AGLC <small>Legal counsel</small></span>
+            <span>El Sewedy Group</span>
+            <span>AOI</span>
+            <span>MOMP</span>
+            <span>BUC</span>
+            <span>Al-Ahram</span>
+            <span>주이집트 한국대사관</span>
+            <span>KEDA Egypt</span>
           </div>
         </div>
       </div>
+
+      <div class="profile-card profile-wide reveal">
+        <h4 class="only-ko">협회장 약력 — 강웅식</h4>
+        <h4 class="only-en">President's profile — Kang Woong-sik</h4>
+        <ul class="only-ko">
+          <li>육군사관학교 37기 (1981년 임관), 영국 왕립육군대학 졸업(1991)</li>
+          <li>미국 Troy State University 경영학 석사(2000), 영국 왕립국방전략연구소(RUSI) 연구원(2003)</li>
+          <li>방위사업청 전차사업팀장·청장 군사보좌관(2010), 육군대령 전역(2013. 3)</li>
+          <li>서울글로벌텍 대표이사(2013~), 한국-이집트발전협회 회장(2015~)</li>
+          <li>BUC 대학 초빙교수(2016), 서울과학종합대학원대학교 특임교수(2018. 12)</li>
+        </ul>
+        <ul class="only-en">
+          <li>ROK Military Academy, 37th class (commissioned 1981); Royal British Army Staff College (1991)</li>
+          <li>MSA, Troy State University, USA (2000); Research Fellow, Royal United Services Institute, UK (2003)</li>
+          <li>Tank Program Team Leader and Military Aide to the Commissioner, DAPA (2010); retired as Colonel, ROK Army (March 2013)</li>
+          <li>President &amp; CEO, Seoul Global Tech (2013–); President, KEDA (2015–)</li>
+          <li>Visiting Professor, Badr University in Cairo (2016); Distinguished Professor, aSSIST (Dec 2018)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Notices ================= -->
+<section class="section section-notices" id="notices" aria-labelledby="noticeTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="only-ko">
+        <p class="eyebrow">Notices</p>
+        <h2 id="noticeTitle">공지사항</h2>
+        <p class="lead">협회의 주요 행사와 협약, 회원 여러분께 드리는 운영 소식을 전해 드립니다.</p>
+      </div>
+      <div class="only-en">
+        <p class="eyebrow">Notices</p>
+        <h2>Notices</h2>
+        <p class="lead">Announcements on key events, agreements and association operations for our members and partners.</p>
+      </div>
+      <div class="arabesque-divider" aria-hidden="true">
+        <svg viewBox="0 0 240 24" width="240" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12c14-12 30-12 44 0-14 12-30 12-44 0Zm44 0c14-12 30-12 44 0-14 12-30 12-44 0Zm44 0c14-12 30-12 44 0-14 12-30 12-44 0Zm44 0c14-12 30-12 44 0-14 12-30 12-44 0Z"/><circle cx="120" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg>
+      </div>
     </div>
 
+    <div class="notice-grid">
+      <article class="notice-card reveal">
+        <div class="notice-head">
+          <span class="notice-date">2026. 01. 08</span>
+          <span class="notice-tag"><span class="only-ko">협회 소식</span><span class="only-en">Association news</span></span>
+        </div>
+        <h3 class="only-ko">2026년 신년 인사 — '25 성과분석 &amp; '26 사업계획 회의 개최</h3>
+        <h3 class="only-en">New Year 2026 — 2025 review and 2026 business plan meeting</h3>
+        <p class="only-ko">KEDA는 1월 8일 임원 회의를 열어 2025년 이집트 사업 성과를 분석하고 2026년 사업계획을 확정했습니다. 이집트 진출 표준사업절차 정비와 법률·방산·인프라·농축산·의료 분야 협력 확대를 결의했습니다.</p>
+        <p class="only-en">On 8 January KEDA officers reviewed the association's 2025 results in Egypt and approved the 2026 business plan, resolving to refine the standard project procedure and expand cooperation in legal services, defence, infrastructure, agriculture and healthcare.</p>
+        <button type="button" class="link-btn" data-modal="notice-2026"><span class="only-ko">공지 전문 보기</span><span class="only-en">Read the notice</span> <span aria-hidden="true">→</span></button>
+      </article>
+
+      <article class="notice-card reveal is-featured">
+        <div class="notice-head">
+          <span class="notice-date">2026. 01. 03</span>
+          <span class="notice-tag"><span class="only-ko">MOU 체결</span><span class="only-en">MOU signed</span></span>
+        </div>
+        <h3 class="only-ko">KEDA · AGLC(이집트 법률사무소) 「법률 지원 서비스 업무협약(MOU)」 체결</h3>
+        <h3 class="only-en">KEDA signs Legal Services MOU with AGLC, Egyptian law firm</h3>
+        <p class="only-ko">서울 중소기업진흥회(KASMI)에서 강웅식 KEDA 회장과 Asem Gad AGLC 대표가 법률 지원 서비스 업무협약을 체결했습니다. 이집트 진출 기업의 계약·투자·분쟁 대응을 위한 전문 법률 자문 체계를 마련했습니다.</p>
+        <p class="only-en">At KASMI in Seoul, KEDA President Kang Woong-sik and AGLC founder Asem Gad signed an MOU for legal support services, establishing expert legal counsel for Korean companies contracting, investing and resolving disputes in Egypt.</p>
+        <button type="button" class="link-btn" data-modal="notice-aglc"><span class="only-ko">공지 전문 보기</span><span class="only-en">Read the notice</span> <span aria-hidden="true">→</span></button>
+      </article>
+
+      <article class="notice-card reveal">
+        <div class="notice-head">
+          <span class="notice-date">2025. 03. 05</span>
+          <span class="notice-tag"><span class="only-ko">사업 안내</span><span class="only-en">Programme guide</span></span>
+        </div>
+        <h3 class="only-ko">한국기업의 이집트 진출 — KEDA 표준사업절차 수립</h3>
+        <h3 class="only-en">Standard procedure for Korean companies entering Egypt</h3>
+        <p class="only-ko">10여 년의 현지 경험을 바탕으로 제안서 접수부터 자문위원회 검토, 현장 실사, 3자 미팅, 계약 체결까지 4주 표준절차(D~D+4주)를 정립했습니다. El Sewedy 그룹 등 이집트 파트너와 연계합니다.</p>
+        <p class="only-en">Drawing on more than a decade of local experience, KEDA set out a four-week standard procedure (D to D+4) from proposal and advisory review to site inspection, tripartite meetings and contract, working with partners such as El Sewedy Group.</p>
+        <button type="button" class="link-btn" data-modal="notice-procedure"><span class="only-ko">공지 전문 보기</span><span class="only-en">Read the notice</span> <span aria-hidden="true">→</span></button>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -476,15 +708,62 @@
       <div class="only-ko">
         <p class="eyebrow">Activities &amp; Delegations</p>
         <h2 id="actTitle">주요 활동과 이집트 방문 성과</h2>
-        <p class="lead">2017년 제16차 방문을 시작으로 2018년 제22차 방문까지, KEDA 대표단은 이집트 정부기관·대학·기업과의 만남을 통해 합작투자와 협력의 기반을 쌓았습니다. 창립 이래 협회가 함께한 주요 활동을 소개합니다.</p>
+        <p class="lead">2017년 제16차 방문을 시작으로 2026년 오늘까지, KEDA 대표단은 이집트 정부기관·대학·기업과의 만남을 통해 합작투자와 협력의 기반을 쌓아 왔습니다. 창립 이래 협회가 함께한 주요 활동과 방문·협약 성과를 소개합니다.</p>
       </div>
       <div class="only-en">
         <p class="eyebrow">Activities &amp; Delegations</p>
         <h2>Key activities and Egypt delegation outcomes</h2>
-        <p class="lead">From the 16th visit in 2017 through the 22nd in 2018, KEDA delegations met Egyptian ministries, universities and companies to build the groundwork for joint ventures and partnership. These are the milestones we have shared since our founding.</p>
+        <p class="lead">From the 16th visit in 2017 to the present day in 2026, KEDA delegations have met Egyptian ministries, universities and companies to build the groundwork for joint ventures and partnership. These are the activities, visits and agreements we have shared since our founding.</p>
       </div>
     </div>
 
+    <div class="highlights reveal" id="highlights" role="region" aria-label="주요 활동 하이라이트">
+      <div class="hl-track" id="hlTrack">
+        <figure class="hl-slide">
+          <img src="assets/img/gallery/aglc-mou-2026-01.jpg" width="1300" height="1040" loading="lazy" alt="KEDA·AGLC 법률지원 서비스 업무협약 체결 (2026. 1. 3)">
+          <figcaption>
+            <span class="hl-kicker">2026. 01. 03 · Seoul</span>
+            <strong class="only-ko">KEDA · AGLC 법률지원 서비스 업무협약(MOU) 체결</strong>
+            <strong class="only-en">KEDA and AGLC sign a legal services MOU</strong>
+          </figcaption>
+        </figure>
+        <figure class="hl-slide">
+          <img src="assets/img/gallery/mahlab-visit-2025.jpg" width="1300" height="731" loading="lazy" alt="이브라힘 마흐렙 전 이집트 총리 방한 (2025. 9)">
+          <figcaption>
+            <span class="hl-kicker">2025. 09 · Seoul</span>
+            <strong class="only-ko">이브라힘 마흐렙 전 총리 방한 — 세계지식포럼·수교 30주년 기념행사</strong>
+            <strong class="only-en">Former Prime Minister Ibrahim Mahlab visits Korea for the WKF and 30th-anniversary events</strong>
+          </figcaption>
+        </figure>
+        <figure class="hl-slide">
+          <img src="assets/img/gallery/aoi-mouktar-2025.jpg" width="1300" height="731" loading="lazy" alt="이집트 AOI 목타르 회장 면담 (2025. 7)">
+          <figcaption>
+            <span class="hl-kicker">2025. 07 · Cairo</span>
+            <strong class="only-ko">제58차 방문단 — AOI 목타르 회장·대통령 고문실 면담</strong>
+            <strong class="only-en">58th delegation meets AOI Chairman Mokhtar and the Presidential Advisory Office</strong>
+          </figcaption>
+        </figure>
+        <figure class="hl-slide">
+          <img src="assets/img/gallery/incheon-mou-2023.jpg" width="1300" height="731" loading="lazy" alt="인천경영자총연합회 업무협약(MOU) 체결 (2023. 8)">
+          <figcaption>
+            <span class="hl-kicker">2023. 08 · Incheon</span>
+            <strong class="only-ko">인천경영자총연합회 업무협약(MOU) 체결</strong>
+            <strong class="only-en">MOU signed with the Incheon Employers Federation</strong>
+          </figcaption>
+        </figure>
+        <figure class="hl-slide">
+          <img src="assets/img/gallery/defense-expo-2018.jpg" width="960" height="682" loading="lazy" alt="이집트 방산전시장(EDEX) 참가 (2018. 12)">
+          <figcaption>
+            <span class="hl-kicker">2018. 12 · Cairo</span>
+            <strong class="only-ko">이집트 방산전시장(EDEX) 참가 — AOI 파트너십 현장</strong>
+            <strong class="only-en">At the Egypt Defence Expo (EDEX) with AOI partners</strong>
+          </figcaption>
+        </figure>
+      </div>
+      <button type="button" class="hl-nav hl-prev" id="hlPrev" aria-label="이전 하이라이트">‹</button>
+      <button type="button" class="hl-nav hl-next" id="hlNext" aria-label="다음 하이라이트">›</button>
+      <div class="hl-dots" id="hlDots" role="tablist" aria-label="하이라이트 선택"></div>
+    </div>
     <div class="filters reveal" role="group" aria-label="활동 분류 / Filter activities">
       <button type="button" class="filter-btn" data-filter="all" aria-pressed="true"><span class="only-ko">전체</span><span class="only-en">All</span></button>
       <button type="button" class="filter-btn" data-filter="visit" aria-pressed="false"><span class="only-ko">이집트 방문</span><span class="only-en">Egypt visits</span></button>
@@ -627,6 +906,162 @@
         <button type="button" class="link-btn" data-modal="act-social"><span class="only-ko">자세히 보기</span><span class="only-en">View details</span> <span aria-hidden="true">→</span></button>
       </article>
 
+      <article class="act-card reveal" data-cat="mou">
+        <div class="act-top">
+          <span class="act-num is-txt">2026</span>
+          <span class="tag tag-mou only-ko">MOU·협약</span><span class="tag tag-mou only-en">MOU</span>
+        </div>
+        <h3 class="only-ko">KEDA–AGLC 법률지원 서비스 MOU</h3><h3 class="only-en">KEDA–AGLC legal services MOU</h3>
+        <p class="act-date">2026. 1. 3</p>
+        <p class="only-ko">서울 중소기업진흥회(KASMI)에서 이집트 법률사무소 AGLC(Asem Gad 대표)와 법률 지원 서비스 업무협약을 체결하고, 1월 9일 카이로 사무소에서 협약서를 교환했습니다.</p>
+        <p class="only-en">Signed a legal support services MOU with Egyptian law firm AGLC (Founder Asem Gad) at KASMI in Seoul, and exchanged the agreements at AGLC's Cairo office on 9 January.</p>
+        <button type="button" class="link-btn" data-modal="act-aglc"><span class="only-ko">자세히 보기</span><span class="only-en">View details</span> <span aria-hidden="true">→</span></button>
+      </article>
+
+      <article class="act-card reveal" data-cat="mou">
+        <div class="act-top">
+          <span class="act-num is-txt">2025</span>
+          <span class="tag tag-mou only-ko">MOU·계약</span><span class="tag tag-mou only-en">MOU · Contract</span>
+        </div>
+        <h3 class="only-ko">AOI·삼광 MOU, EDENA 계약 — 방산·수출 결실</h3><h3 class="only-en">AOI–Samgwang MOU and EDENA contract</h3>
+        <p class="act-date">2025. 12</p>
+        <p class="only-ko">이집트 아랍산업기구(AOI)와 삼광의 MOU, EDENA·BEK 그룹·TKA의 계약이 현지에서 체결되어 방산·수출 협력이 실질적 성과로 이어졌습니다.</p>
+        <p class="only-en">In Cairo, AOI and Samgwang signed an MOU and EDENA, BEK Group and TKA concluded contracts, turning defence and export cooperation into concrete results.</p>
+        <button type="button" class="link-btn" data-modal="act-2025-mou"><span class="only-ko">자세히 보기</span><span class="only-en">View details</span> <span aria-hidden="true">→</span></button>
+      </article>
+
+      <article class="act-card reveal" data-cat="visit">
+        <div class="act-top">
+          <span class="act-num only-ko">58<small>차</small></span><span class="act-num only-en">58<small>th</small></span>
+          <span class="tag tag-visit only-ko">이집트 방문</span><span class="tag tag-visit only-en">Egypt visit</span>
+        </div>
+        <h3 class="only-ko">제58차 이집트 방문 · 마흐렙 전 총리 방한</h3><h3 class="only-en">58th delegation to Egypt · former PM Mahlab in Korea</h3>
+        <p class="act-date">2025. 7 ~ 9</p>
+        <p class="only-ko">EDENA·BEK 그룹 등 제58차 방문단이 카이로에서 AOI와 대통령 고문실을 방문했고, 9월에는 마흐렙 전 총리가 방한해 세계지식포럼 키노트와 수교 30주년 기념행사에 참석했습니다.</p>
+        <p class="only-en">The 58th delegation (EDENA, BEK Group and others) met AOI and the Presidential Advisory Office in Cairo; in September former Prime Minister Mahlab visited Korea for the WKF keynote and 30th-anniversary events.</p>
+        <button type="button" class="link-btn" data-modal="act-2025-visit"><span class="only-ko">자세히 보기</span><span class="only-en">View details</span> <span aria-hidden="true">→</span></button>
+      </article>
+
+      <article class="act-card reveal" data-cat="meeting">
+        <div class="act-top">
+          <span class="act-num is-txt">2026</span>
+          <span class="tag tag-meeting only-ko">총회·회의</span><span class="tag tag-meeting only-en">Meeting</span>
+        </div>
+        <h3 class="only-ko">'25 이집트사업 성과분석 &amp; '26 사업계획 회의</h3><h3 class="only-en">2025 Egypt review and 2026 business plan meeting</h3>
+        <p class="act-date">2026. 1. 8</p>
+        <p class="only-ko">임원진이 한자리에 모여 2025년 이집트 사업의 성과를 분석하고, 표준사업절차 정비와 2026년 중점 추진 과제를 확정했습니다.</p>
+        <p class="only-en">KEDA officers gathered to review the 2025 results in Egypt and set the standard project procedure and 2026 priorities.</p>
+        <button type="button" class="link-btn" data-modal="act-review-2026"><span class="only-ko">자세히 보기</span><span class="only-en">View details</span> <span aria-hidden="true">→</span></button>
+      </article>
+
+      <article class="act-card reveal" data-cat="mou">
+        <div class="act-top">
+          <span class="act-num is-txt">2023</span>
+          <span class="tag tag-mou only-ko">MOU·인프라</span><span class="tag tag-mou only-en">MOU · Infrastructure</span>
+        </div>
+        <h3 class="only-ko">철도·인프라 협력 — 이스턴R&amp;E·경인기술</h3><h3 class="only-en">Rail and infrastructure — Eastern R&amp;E and Kyungin Technology</h3>
+        <p class="act-date">2023. 4 ~ 5</p>
+        <p class="only-ko">이스턴R&amp;E의 이집트 철도개선사업 MOA(4월)와 경인기술의 룩소르–아스완 철도신호체계 개선사업 MOU(5월)가 잇따라 체결되었습니다.</p>
+        <p class="only-en">Eastern R&amp;E signed an MOA for Egypt's railway improvement programme (April), followed by Kyungin Technology's MOU for the Luxor–Aswan signalling upgrade (May).</p>
+        <button type="button" class="link-btn" data-modal="act-rail-2023"><span class="only-ko">자세히 보기</span><span class="only-en">View details</span> <span aria-hidden="true">→</span></button>
+      </article>
+    </div>
+
+    <!-- Sector outcomes -->
+    <div class="block" id="sectors">
+      <div class="block-head reveal">
+        <p class="kicker">Sector Outcomes</p>
+        <h3 class="only-ko">분야별 핵심 성과</h3>
+        <h3 class="only-en">Key outcomes by sector</h3>
+        <p class="lead only-ko">방산·인프라부터 법률·무역까지, KEDA가 양국 파트너와 함께 일군 결실을 분야별로 정리했습니다.</p>
+        <p class="lead only-en">From defence and infrastructure to legal services and trade — the results KEDA has built with partners in both countries, by sector.</p>
+      </div>
+      <div class="sector-grid reveal">
+        <article class="sector-card">
+          <div class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h4 class="only-ko">방산 · 인프라 · 건설</h4><h4 class="only-en">Defence, infrastructure and construction</h4>
+          <ul class="only-ko">
+            <li>MOMP(국방물자생산부) MOU 및 AOI(아랍산업기구) 공식 파트너십</li>
+            <li>합작투자 생산공장 계약(2018), 이스턴R&amp;E 철도개선 MOA·경인기술 신호체계 MOU(2023)</li>
+            <li>수에즈 경제특구·El Sewedy 그룹 산업단지 협력</li>
+          </ul>
+          <ul class="only-en">
+            <li>MOU with MOMP and official partnership with the Arab Organization for Industrialization (AOI)</li>
+            <li>Joint-venture plant contract (2018); Eastern R&amp;E rail MOA and Kyungin signalling MOU (2023)</li>
+            <li>Suez Canal Economic Zone and El Sewedy Group industrial-zone cooperation</li>
+          </ul>
+        </article>
+        <article class="sector-card">
+          <div class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h4 class="only-ko">에너지 · 환경</h4><h4 class="only-en">Energy and environment</h4>
+          <ul class="only-ko">
+            <li>IBT 배터리 합작투자 기본계약, KR EMS–벤하 공장 LED JV(2017)</li>
+            <li>베니수에프 마을 오수처리(MBR) 등 환경 프로젝트 논의</li>
+            <li>이집트 현지 PVC 안정제 생산공장·친환경 양계 프로그램</li>
+          </ul>
+          <ul class="only-en">
+            <li>IBT Battery joint-venture agreement and KR EMS–Benha LED JV (2017)</li>
+            <li>Beni Suef village wastewater treatment (MBR) and other environmental projects</li>
+            <li>Local PVC stabiliser plant and eco-friendly poultry programme</li>
+          </ul>
+        </article>
+        <article class="sector-card">
+          <div class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a7 7 0 0114 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
+          <h4 class="only-ko">의료 · 복지</h4><h4 class="only-en">Healthcare and welfare</h4>
+          <ul class="only-ko">
+            <li>알-아자르 대학 특수병원 어린이 무료 수술(2018·2023)</li>
+            <li>2015 문경 세계군인체육대회 이집트 선수단 의료 지원</li>
+            <li>BUC 대학 장학생 선정 및 의료·복지 교류</li>
+          </ul>
+          <ul class="only-en">
+            <li>Free children's surgery at Al-Azhar University Specialized Hospital (2018, 2023)</li>
+            <li>Medical support for Egypt's team at the 2015 World Military Games in Mungyeong</li>
+            <li>BUC scholarships and healthcare and welfare exchanges</li>
+          </ul>
+        </article>
+        <article class="sector-card">
+          <div class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M12 8C9 8 6.5 6.2 5 3c3.5-.4 6 1.2 7 5z"/><path d="M12 12c3 0 5.5-1.8 7-5-3.5-.4-6 1.2-7 5z"/></svg></div>
+          <h4 class="only-ko">농축산 · 소비재</h4><h4 class="only-en">Agri-food and consumer goods</h4>
+          <ul class="only-ko">
+            <li>가난한 농가 두 곳에서 출발한 자립형 친환경 양계 프로그램</li>
+            <li>소하그주 친환경 양계장 지원, 식품·생활 소비재 협력 타진</li>
+            <li>El Sewedy 그룹 등과 수출·유통 협력</li>
+          </ul>
+          <ul class="only-en">
+            <li>Self-reliant eco-friendly poultry programme starting from two low-income households</li>
+            <li>Eco-friendly poultry farm support in Sohag; food and consumer-goods ties</li>
+            <li>Export and distribution cooperation with El Sewedy Group and others</li>
+          </ul>
+        </article>
+        <article class="sector-card">
+          <div class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10M9 21V10M15 21V10M19 21V10"/><path d="M3 10l9-6 9 6z"/></svg></div>
+          <h4 class="only-ko">법률 · 무역 · 금융</h4><h4 class="only-en">Legal services, trade and finance</h4>
+          <ul class="only-ko">
+            <li>AGLC 법률지원 서비스 MOU(2026) — 계약·투자·분쟁 자문</li>
+            <li>EDENA·BEK 그룹·TKA 계약, 이집트 내 STO 거래소 설립 추진</li>
+            <li>KEDA 표준사업절차(10단계, 4주)로 진출 전 과정 지원</li>
+          </ul>
+          <ul class="only-en">
+            <li>AGLC legal services MOU (2026) — contract, investment and dispute counsel</li>
+            <li>EDENA, BEK Group and TKA contracts; STO exchange venture in Egypt</li>
+            <li>KEDA standard project procedure (10 steps over four weeks) supporting the full journey</li>
+          </ul>
+        </article>
+        <article class="sector-card">
+          <div class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M8 7h7M8 11h7"/></svg></div>
+          <h4 class="only-ko">학술 · 문화 · 인적 교류</h4><h4 class="only-en">Academic, cultural and people-to-people exchange</h4>
+          <ul class="only-ko">
+            <li>BUC 대학·인천대 교류, 강웅식 회장 BUC 초빙교수</li>
+            <li>(사)한국예총 MOU(2024), 수교 30주년 기념행사(2025)</li>
+            <li>엘시시 대통령 평전 발간·출판기념회, 세계지식포럼 협력</li>
+          </ul>
+          <ul class="only-en">
+            <li>BUC and Incheon National University exchange; President Kang as BUC visiting professor</li>
+            <li>KFAA MOU (2024) and the 30th-anniversary celebrations (2025)</li>
+            <li>el-Sisi biography and launch event; World Knowledge Forum cooperation</li>
+          </ul>
+        </article>
+      </div>
     </div>
 
     <!-- Gallery -->
@@ -636,6 +1071,7 @@
         <h3 class="only-ko">활동 사진</h3>
         <h3 class="only-en">Photo gallery</h3>
       </div>
+      <div class="gallery-tools reveal"><button type="button" class="btn btn-outline btn-sm" id="gallerySlideshow"><span aria-hidden="true">▶</span> <span class="only-ko">슬라이드쇼로 보기</span><span class="only-en">Play slideshow</span></button></div>
 
       <div class="gallery reveal" id="galleryGrid">
         <button type="button" class="g-item big" aria-label="사진 확대 보기">
@@ -713,6 +1149,136 @@
           <span class="g-cap only-ko">BUC 대학 방문 기념 촬영 (2018)</span>
           <span class="g-cap only-en">Visit to Badr University in Cairo (2018)</span>
         </button>
+        <button type="button" class="g-item wide" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/aglc-mou-2026-01.jpg" width="1300" height="1040" loading="lazy" data-alt-ko="KEDA·AGLC 법률지원 서비스 업무협약 체결 (2026. 1. 3, 서울 KASMI)" data-alt-en="KEDA–AGLC legal services MOU signing (3 Jan 2026, KASMI, Seoul)" alt="KEDA·AGLC 법률지원 서비스 업무협약 체결 (2026. 1. 3, 서울 KASMI)">
+          <span class="g-cap only-ko">KEDA·AGLC 법률지원 서비스 업무협약(MOU) 체결 (2026. 1. 3, 서울 KASMI)</span>
+          <span class="g-cap only-en">KEDA–AGLC legal services MOU (3 Jan 2026, KASMI, Seoul)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/aglc-mou-sign-2026.jpg" width="1000" height="1270" loading="lazy" data-alt-ko="KEDA·AGLC MOU 서명 기념 (강웅식 회장·Asem Gad 대표)" data-alt-en="KEDA–AGLC MOU signing (President Kang Woong-sik and Asem Gad)" alt="KEDA·AGLC MOU 서명 기념 (강웅식 회장·Asem Gad 대표)">
+          <span class="g-cap only-ko">KEDA·AGLC MOU 서명 기념 (강웅식 회장·Asem Gad 대표)</span>
+          <span class="g-cap only-en">Signing of the KEDA–AGLC MOU (President Kang Woong-sik and Asem Gad)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/aglc-mou-group-2026.jpg" width="1300" height="731" loading="lazy" data-alt-ko="KEDA·AGLC MOU 체결 회의 전경" data-alt-en="KEDA–AGLC MOU signing meeting" alt="KEDA·AGLC MOU 체결 회의 전경">
+          <span class="g-cap only-ko">KEDA·AGLC MOU 체결 회의 전경 (2026. 1. 3)</span>
+          <span class="g-cap only-en">KEDA–AGLC MOU signing meeting (3 Jan 2026)</span>
+        </button>
+        <button type="button" class="g-item wide" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/keda-review-2026-a.jpg" width="1400" height="646" loading="lazy" data-alt-ko="KEDA '25 이집트사업 성과분석 & '26 사업계획 회의 (2026. 1. 8)" data-alt-en="KEDA 2025 Egypt review and 2026 plan meeting (8 Jan 2026)" alt="KEDA '25 이집트사업 성과분석 & '26 사업계획 회의 (2026. 1. 8)">
+          <span class="g-cap only-ko">KEDA '25 이집트사업 성과분석 &amp; '26 사업계획 회의 (2026. 1. 8)</span>
+          <span class="g-cap only-en">KEDA 2025 Egypt review and 2026 planning meeting (8 Jan 2026)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/keda-review-2026-b.jpg" width="1000" height="750" loading="lazy" data-alt-ko="성과분석·사업계획 회의 참석 임원진" data-alt-en="Officers at the 2025 review and 2026 planning meeting" alt="성과분석·사업계획 회의 참석 임원진">
+          <span class="g-cap only-ko">성과분석·사업계획 회의 참석 임원진 (2026. 1. 9)</span>
+          <span class="g-cap only-en">Officers at the 2025 review and 2026 planning meeting (9 Jan 2026)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/aglc-egypt-mou-2026.jpg" width="1400" height="646" loading="lazy" data-alt-ko="AGLC 카이로 사무소 — KEDA·AGLC 협약서 교환 기념 (2026. 1. 9)" data-alt-en="AGLC Cairo office — KEDA–AGLC MOU exchange (9 Jan 2026)" alt="AGLC 카이로 사무소 — KEDA·AGLC 협약서 교환 기념 (2026. 1. 9)">
+          <span class="g-cap only-ko">AGLC 카이로 사무소 — KEDA·AGLC 협약서 교환 기념 (2026. 1. 9)</span>
+          <span class="g-cap only-en">AGLC Cairo office — KEDA–AGLC MOU exchange (9 Jan 2026)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/aglc-team-2026.jpg" width="1000" height="750" loading="lazy" data-alt-ko="AGLC 팀 협약 기념 촬영 (카이로)" data-alt-en="AGLC team with the agreement (Cairo)" alt="AGLC 팀 협약 기념 촬영 (카이로)">
+          <span class="g-cap only-ko">AGLC 팀 협약 기념 촬영 (카이로, 2026. 1. 9)</span>
+          <span class="g-cap only-en">AGLC team with the agreement (Cairo, 9 Jan 2026)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/retreat-2017-group.jpg" width="1400" height="623" loading="lazy" data-alt-ko="2017 KEDA 정례연찬회 (2017. 7. 14)" data-alt-en="2017 KEDA Regular Banquet (14 July 2017)" alt="2017 KEDA 정례연찬회 (2017. 7. 14)">
+          <span class="g-cap only-ko">2017 KEDA 정례연찬회 (2017. 7. 14)</span>
+          <span class="g-cap only-en">2017 KEDA Regular Banquet (14 July 2017)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/retreat-2017-speech.jpg" width="955" height="928" loading="lazy" data-alt-ko="2017 정례연찬회 개회사" data-alt-en="Opening address, 2017 Regular Banquet" alt="2017 정례연찬회 개회사">
+          <span class="g-cap only-ko">2017 정례연찬회 개회사</span>
+          <span class="g-cap only-en">Opening address, 2017 Regular Banquet</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/aoi-mou-2018.jpg" width="500" height="292" loading="lazy" data-alt-ko="이집트 방산협회 AOI와 MOU 체결 (2018. 11)" data-alt-en="MOU with Egypt's AOI (Nov 2018)" alt="이집트 방산협회 AOI와 MOU 체결 (2018. 11)">
+          <span class="g-cap only-ko">이집트 방산협회 AOI와 MOU 체결 (2018. 11)</span>
+          <span class="g-cap only-en">MOU with Egypt's AOI (Nov 2018)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/first-contract-2018.jpg" width="960" height="720" loading="lazy" data-alt-ko="이집트 첫 계약(1호) 체결 서명 (2018. 11)" data-alt-en="Signing of KEDA's first contract in Egypt (Nov 2018)" alt="이집트 첫 계약(1호) 체결 서명 (2018. 11)">
+          <span class="g-cap only-ko">이집트 첫 계약(1호) 체결 서명 (2018. 11)</span>
+          <span class="g-cap only-en">Signing of KEDA's first contract in Egypt (Nov 2018)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/luxor-forum-2018.jpg" width="798" height="448" loading="lazy" data-alt-ko="룩소르 아랍·아프리카 포럼 발표 (2018. 11)" data-alt-en="Remarks at the Arab-African Forum, Luxor (Nov 2018)" alt="룩소르 아랍·아프리카 포럼 발표 (2018. 11)">
+          <span class="g-cap only-ko">룩소르 아랍·아프리카 포럼 발표 (2018. 11)</span>
+          <span class="g-cap only-en">Remarks at the Arab-African Forum, Luxor (Nov 2018)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/defense-expo-2018.jpg" width="960" height="682" loading="lazy" data-alt-ko="이집트 방산전시장(EDEX) 참가 (2018. 12)" data-alt-en="Egypt Defence Expo (EDEX), Dec 2018" alt="이집트 방산전시장(EDEX) 참가 (2018. 12)">
+          <span class="g-cap only-ko">이집트 방산전시장(EDEX) 참가 (2018. 12)</span>
+          <span class="g-cap only-en">Egypt Defence Expo (EDEX), Dec 2018</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/incheon-mou-2023.jpg" width="1300" height="731" loading="lazy" data-alt-ko="인천경영자총연합회 업무협약(MOU) (2023. 8)" data-alt-en="MOU with the Incheon Employers Federation (Aug 2023)" alt="인천경영자총연합회 업무협약(MOU) (2023. 8)">
+          <span class="g-cap only-ko">인천경영자총연합회 업무협약(MOU) 체결 (2023. 8)</span>
+          <span class="g-cap only-en">MOU with the Incheon Employers Federation (Aug 2023)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/kfaa-mou-2024.jpg" width="1300" height="732" loading="lazy" data-alt-ko="(사)한국예총 업무협약(MOU) 체결 (2024. 7)" data-alt-en="MOU with the Korean Federation of Arts and Culture Associations (Jul 2024)" alt="(사)한국예총 업무협약(MOU) 체결 (2024. 7)">
+          <span class="g-cap only-ko">(사)한국예총 업무협약(MOU) 체결 (2024. 7)</span>
+          <span class="g-cap only-en">MOU with the Korean Federation of Arts and Culture Associations (Jul 2024)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/alahram-sabreen-2024.jpg" width="1300" height="585" loading="lazy" data-alt-ko="알-아흐람 편집장 내한·평전 준비위원 회의 (2024. 9)" data-alt-en="Al-Ahram editor visits Korea — biography committee meeting (Sep 2024)" alt="알-아흐람 편집장 내한·평전 준비위원 회의 (2024. 9)">
+          <span class="g-cap only-ko">알-아흐람 편집장 내한·평전 준비위원 회의 (2024. 9)</span>
+          <span class="g-cap only-en">Al-Ahram editor visits Korea — biography committee meeting (Sep 2024)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/alahram-chairman-2024.jpg" width="1080" height="527" loading="lazy" data-alt-ko="알-아흐람 회장단 KEDA 방문 (2024. 9)" data-alt-en="Al-Ahram chairman visits KEDA (Sep 2024)" alt="알-아흐람 회장단 KEDA 방문 (2024. 9)">
+          <span class="g-cap only-ko">알-아흐람 회장단 KEDA 방문 (2024. 9)</span>
+          <span class="g-cap only-en">Al-Ahram chairman visits KEDA (Sep 2024)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/embassy-visit-2024.jpg" width="1300" height="732" loading="lazy" data-alt-ko="주한이집트대사관 방문 (2024. 10)" data-alt-en="Visit to the Egyptian Embassy in Seoul (Oct 2024)" alt="주한이집트대사관 방문 (2024. 10)">
+          <span class="g-cap only-ko">주한이집트대사관 방문 (2024. 10)</span>
+          <span class="g-cap only-en">Visit to the Egyptian Embassy in Seoul (Oct 2024)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/cju-lecture-2024.jpg" width="1300" height="805" loading="lazy" data-alt-ko="청주대학교 학군단 특강 (2024. 12)" data-alt-en="Lecture to the ROTC cadets, Cheongju University (Dec 2024)" alt="청주대학교 학군단 특강 (2024. 12)">
+          <span class="g-cap only-ko">청주대학교 학군단 특강 (2024. 12)</span>
+          <span class="g-cap only-en">Lecture to the ROTC cadets, Cheongju University (Dec 2024)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/elsisi-biog-2025.jpg" width="1300" height="741" loading="lazy" data-alt-ko="엘시시 이집트 대통령 평전 감수 회의 (2025. 2)" data-alt-en="Editorial review of the el-Sisi biography (Feb 2025)" alt="엘시시 이집트 대통령 평전 감수 회의 (2025. 2)">
+          <span class="g-cap only-ko">엘시시 이집트 대통령 평전 감수 회의 (2025. 2)</span>
+          <span class="g-cap only-en">Editorial review of the el-Sisi biography (Feb 2025)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/kinsa-2025.jpg" width="1271" height="741" loading="lazy" data-alt-ko="한국안보문제연구소(KINSA) VIP 초빙강연 (2025. 2)" data-alt-en="KINSA VIP lecture (Feb 2025)" alt="한국안보문제연구소(KINSA) VIP 초빙강연 (2025. 2)">
+          <span class="g-cap only-ko">한국안보문제연구소(KINSA) VIP 초빙강연 (2025. 2)</span>
+          <span class="g-cap only-en">Korea Institute for National Security Affairs (KINSA) VIP lecture (Feb 2025)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/visit-58-2025.jpg" width="1153" height="2048" loading="lazy" data-alt-ko="제58차 이집트 방문단 카이로 도착 (2025. 7)" data-alt-en="58th delegation arrives in Cairo (Jul 2025)" alt="제58차 이집트 방문단 카이로 도착 (2025. 7)">
+          <span class="g-cap only-ko">제58차 이집트 방문단 카이로 도착 (2025. 7)</span>
+          <span class="g-cap only-en">58th delegation arrives in Cairo (Jul 2025)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/aoi-mouktar-2025.jpg" width="1300" height="731" loading="lazy" data-alt-ko="AOI 목타르 회장 면담 (2025. 7)" data-alt-en="Meeting with AOI Chairman Mokhtar (Jul 2025)" alt="AOI 목타르 회장 면담 (2025. 7)">
+          <span class="g-cap only-ko">AOI 목타르 회장 면담 (2025. 7, 카이로)</span>
+          <span class="g-cap only-en">Meeting with AOI Chairman Mokhtar (Jul 2025, Cairo)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/mahlab-prep-2025.jpg" width="1300" height="731" loading="lazy" data-alt-ko="2025 세계지식포럼 개막식 (2025. 9)" data-alt-en="Opening of the 2025 World Knowledge Forum (Sep 2025)" alt="2025 세계지식포럼 개막식 (2025. 9)">
+          <span class="g-cap only-ko">2025 세계지식포럼(WKF) 개막식 (2025. 9)</span>
+          <span class="g-cap only-en">Opening of the 2025 World Knowledge Forum (Sep 2025)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/mahlab-visit-2025.jpg" width="1300" height="731" loading="lazy" data-alt-ko="이브라힘 마흐렙 전 총리 방한 (2025. 9)" data-alt-en="Former Prime Minister Ibrahim Mahlab visits Korea (Sep 2025)" alt="이브라힘 마흐렙 전 총리 방한 (2025. 9)">
+          <span class="g-cap only-ko">이브라힘 마흐렙 전 총리 방한 (2025. 9)</span>
+          <span class="g-cap only-en">Former Prime Minister Ibrahim Mahlab visits Korea (Sep 2025)</span>
+        </button>
+        <button type="button" class="g-item" aria-label="사진 확대 보기">
+          <img src="assets/img/gallery/wkf-opening-2025.jpg" width="1300" height="731" loading="lazy" data-alt-ko="세계지식포럼(WKF) 현장 (2025. 9)" data-alt-en="At the World Knowledge Forum (Sep 2025)" alt="세계지식포럼(WKF) 현장 (2025. 9)">
+          <span class="g-cap only-ko">세계지식포럼(WKF) 현장 (2025. 9)</span>
+          <span class="g-cap only-en">At the World Knowledge Forum (Sep 2025)</span>
+        </button>
       </div>
     </div>
 
@@ -753,6 +1319,93 @@
       </div>
     </div>
 
+    <!-- Video archive -->
+    <div class="block" id="video-archive">
+      <div class="block-head reveal">
+        <p class="kicker">Video Archive</p>
+        <h3 class="only-ko">영상 아카이브</h3>
+        <h3 class="only-en">Video archive</h3>
+        <p class="lead only-ko">최근 현장 영상과 주요 행사 기록을 모았습니다. 각 영상은 홈페이지에서 바로 재생됩니다.</p>
+        <p class="lead only-en">Recent on-site films and records of key events, playable directly on this page.</p>
+      </div>
+      <div class="video-archive reveal">
+        <article class="va-card va-featured">
+          <div class="va-media va-portrait">
+            <video controls preload="metadata" playsinline poster="assets/img/video/keda_review_2026.jpg">
+              <source src="assets/video/keda_review_2026.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="va-body">
+            <span class="va-tag">2026. 01. 08</span>
+            <h4 class="only-ko">KEDA '25 이집트사업 성과분석 &amp; '26 사업계획 회의</h4>
+            <h4 class="only-en">KEDA 2025 Egypt review and 2026 business plan meeting</h4>
+            <p class="only-ko">임원 회의 현장 기록 영상(00:28).</p>
+            <p class="only-en">On-site record of the officers' meeting (00:28).</p>
+          </div>
+        </article>
+        <article class="va-card">
+          <div class="va-media">
+            <video controls preload="metadata" playsinline poster="assets/img/video/aoi_samgwang_mou.jpg">
+              <source src="assets/video/aoi_samgwang_mou.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="va-body">
+            <span class="va-tag">2025. 12</span>
+            <h4 class="only-ko">AOI–삼광 MOU 체결 현장</h4>
+            <h4 class="only-en">AOI–Samgwang MOU signing</h4>
+            <p class="only-ko">이집트 아랍산업기구(AOI)에서 열린 MOU 서명 현장(00:06).</p>
+            <p class="only-en">Signing ceremony at Egypt's Arab Organization for Industrialization (00:06).</p>
+          </div>
+        </article>
+        <article class="va-card">
+          <div class="va-media">
+            <video controls preload="metadata" playsinline poster="assets/img/video/samgwang_aoi_mou.jpg">
+              <source src="assets/video/samgwang_aoi_mou.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="va-body">
+            <span class="va-tag">2025. 12</span>
+            <h4 class="only-ko">삼광–AOI MOU 서명</h4>
+            <h4 class="only-en">Samgwang–AOI MOU signing</h4>
+            <p class="only-ko">양 측 대표가 협약서에 서명하는 현장(00:06).</p>
+            <p class="only-en">Representatives of both sides sign the agreement (00:06).</p>
+          </div>
+        </article>
+        <article class="va-card">
+          <div class="va-media">
+            <video controls preload="metadata" playsinline poster="assets/img/video/edena_contract.jpg">
+              <source src="assets/video/edena_contract.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="va-body">
+            <span class="va-tag">2025. 12</span>
+            <h4 class="only-ko">EDENA 계약 체결 현장</h4>
+            <h4 class="only-en">EDENA contract signing</h4>
+            <p class="only-ko">EDENA 계약 서명 및 악수 장면(00:06).</p>
+            <p class="only-en">Signing and handshake at the EDENA contract ceremony (00:06).</p>
+          </div>
+        </article>
+        <article class="va-card">
+          <div class="va-media">
+            <video controls preload="metadata" playsinline poster="assets/img/video/tka_samgwang.jpg">
+              <source src="assets/video/tka_samgwang.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="va-body">
+            <span class="va-tag">2025. 12</span>
+            <h4 class="only-ko">TKA–삼광 MOU</h4>
+            <h4 class="only-en">TKA–Samgwang MOU</h4>
+            <p class="only-ko">TKA·삼광 협약 체결 현장(00:06).</p>
+            <p class="only-en">TKA and Samgwang conclude their agreement (00:06).</p>
+          </div>
+        </article>
+      </div>
+      <div class="yt-chips reveal">
+        <a class="video-link" href="https://youtu.be/GPo9mtTg3Qo" target="_blank" rel="noopener"><span class="only-ko">유튜브 — 60초 홍보 영상</span><span class="only-en">YouTube — 60-second film</span><span class="yt" aria-hidden="true">▶</span></a>
+        <a class="video-link" href="https://youtu.be/bpsDYxbmv9U" target="_blank" rel="noopener"><span class="only-ko">유튜브 — 2023 정기총회 영상</span><span class="only-en">YouTube — 2023 Annual General Meeting</span><span class="yt" aria-hidden="true">▶</span></a>
+        <a class="video-link" href="https://youtu.be/1Ms4HTNavI4" target="_blank" rel="noopener"><span class="only-ko">유튜브 — 2016 정기총회 영상</span><span class="only-en">YouTube — 2016 General Assembly</span><span class="yt" aria-hidden="true">▶</span></a>
+      </div>
+    </div>
     <div class="press-grid">
 
       <article class="press-card reveal">
@@ -824,6 +1477,86 @@
           <h3 class="only-en">KEDA in Al-Ahram, Youm7 and Egyptian state TV</h3>
           <p class="only-ko">이집트 유력 일간지 알 아흐람(Al-Ahram)과 유머7(Youm7), 이집트 중앙TV 등 현지 언론이 KEDA의 방문과 협력 활동을 여러 차례 보도했습니다. 2017년에는 미디어프로덕션시티(EMPC) 방문 소식이 알 아흐람과 Youm7에 실렸습니다.</p>
           <p class="only-en">Leading Egyptian outlets — Al-Ahram, Youm7 and Egyptian state television — reported repeatedly on KEDA's visits and cooperation work. In 2017 the delegation's visit to the Media Production City (EMPC) was covered by Al-Ahram and Youm7.</p>
+        </div>
+      </article>
+
+      <article class="press-card reveal">
+        <div class="press-thumb quote-thumb">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <span class="quote-text only-ko">한·이집트 수교 30주년</span>
+          <span class="quote-text only-en">Korea–Egypt: 30 years</span>
+          <span class="outlet">세계일보</span>
+        </div>
+        <div class="press-body">
+          <p class="press-meta only-ko">세계일보 「박희준의 인물화」 · 2024. 5. 15.</p>
+          <p class="press-meta only-en">Segye Ilbo, 15 May 2024</p>
+          <h3 class="only-ko">“韓·埃 수교 30주년, 피라미드 앞 K팝 공연 상상해 보세요”</h3>
+          <h3 class="only-en">“Picture a K-pop concert before the pyramids for the 30th anniversary”</h3>
+          <p class="only-ko">강웅식 회장이 세계일보와의 인터뷰에서 수교 30주년을 맞는 한-이집트 경제·문화 협력의 미래와 KEDA의 역할을 이야기했습니다.</p>
+          <p class="only-en">In an interview with Segye Ilbo, President Kang talked about the future of Korea–Egypt economic and cultural ties at 30 years and KEDA's role.</p>
+          <div class="press-actions">
+            <a class="ext" href="https://www.segye.com/newsView/20240515509619" target="_blank" rel="noopener"><span class="only-ko">세계일보 원문</span><span class="only-en">Read on Segye Ilbo</span> ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="press-card reveal">
+        <div class="press-thumb quote-thumb alt">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <span class="quote-text only-ko">이집트 경제문화시장개척단</span>
+          <span class="quote-text only-en">Egypt trade mission</span>
+          <span class="outlet">데일리비즈온</span>
+        </div>
+        <div class="press-body">
+          <p class="press-meta only-ko">데일리비즈온 · 2024</p>
+          <p class="press-meta only-en">Daily Bizon, 2024</p>
+          <h3 class="only-ko">(사)한국이집트발전협회, 국내 기업·단체 대표단과 이집트 방문 — “경제협력 강화” 모색</h3>
+          <h3 class="only-en">KEDA leads Korean business and institutional mission to Egypt to strengthen economic ties</h3>
+          <p class="only-ko">2024년 이집트 경제문화시장개척단의 방문 성과와 수에즈 경제특구·한국 산업단지 조성 논의를 보도했습니다.</p>
+          <p class="only-en">Coverage of KEDA's 2024 trade mission to Egypt and talks on the Suez Canal Economic Zone and a Korean industrial zone.</p>
+          <div class="press-actions">
+            <a class="ext" href="https://www.dailybizon.com/news/articleView.html?idxno=24117" target="_blank" rel="noopener"><span class="only-ko">데일리비즈온 원문</span><span class="only-en">Read on Daily Bizon</span> ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="press-card reveal">
+        <div class="press-thumb quote-thumb">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <span class="quote-text only-ko">2023년 총회 성료</span>
+          <span class="quote-text only-en">2023 AGM</span>
+          <span class="outlet">TIN뉴스</span>
+        </div>
+        <div class="press-body">
+          <p class="press-meta only-ko">TIN뉴스 · 2023</p>
+          <p class="press-meta only-en">TIN News, 2023</p>
+          <h3 class="only-ko">한이집트발전협회, ‘2023년 총회’ 성료</h3>
+          <h3 class="only-en">Korean-Egyptian Development Association holds 2023 General Meeting</h3>
+          <p class="only-ko">2023년 정기총회·연찬회 개최 소식과 강웅식 회장 연임, 주요 사업 성과를 전했습니다.</p>
+          <p class="only-en">Report on the 2023 Annual General Meeting, President Kang's re-election and the year's achievements.</p>
+          <div class="press-actions">
+            <a class="ext" href="http://www.tinnews.co.kr/25639" target="_blank" rel="noopener"><span class="only-ko">TIN뉴스 원문</span><span class="only-en">Read on TIN News</span> ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="press-card reveal">
+        <div class="press-thumb quote-thumb alt">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <span class="quote-text only-ko">EDENA·STO 거래소</span>
+          <span class="quote-text only-en">EDENA · STO exchange</span>
+          <span class="outlet">에너지신문</span>
+        </div>
+        <div class="press-body">
+          <p class="press-meta only-ko">에너지신문 · 2025. 7. 31.</p>
+          <p class="press-meta only-en">Energy News, 31 July 2025</p>
+          <h3 class="only-ko">EDENA, BEK Group과 이집트에 STO 거래소 설립</h3>
+          <h3 class="only-en">EDENA and BEK Group to establish an STO exchange in Egypt</h3>
+          <p class="only-ko">KEDA가 주선한 EDENA·BEK 그룹 간 협력 소식을 보도했습니다.</p>
+          <p class="only-en">Coverage of the EDENA–BEK Group cooperation brokered by KEDA.</p>
+          <div class="press-actions">
+            <a class="ext" href="https://www.enetnews.co.kr/news/articleView.html?idxno=40356" target="_blank" rel="noopener"><span class="only-ko">에너지신문 원문</span><span class="only-en">Read on Energy News</span> ↗</a>
+          </div>
         </div>
       </article>
 
@@ -1105,6 +1838,23 @@
   </div>
 </div>
 
-<script src="assets/js/app.js?v=20261220c" defer></script>
+<!-- ================= Reception floating player ================= -->
+<aside class="reception-player" id="receptionPlayer" aria-label="KEDA 리셉션 음성 안내">
+  <button type="button" class="rp-play" id="rpPlay" aria-label="안내 음성 재생">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="rp-ic-play" d="M8 5v14l11-7z" fill="currentColor"/><g class="rp-ic-pause" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></g></svg>
+  </button>
+  <div class="rp-info">
+    <span class="rp-kicker">KEDA Reception</span>
+    <strong class="rp-title" id="rpTitle">KEDA 리셉션 안내</strong>
+    <div class="rp-bar" aria-hidden="true"><span id="rpBar"></span></div>
+  </div>
+  <button type="button" class="rp-close" id="rpClose" aria-label="닫기">×</button>
+  <audio id="rpAudio" preload="metadata" src="assets/audio/keda_reception_ko.mp3"></audio>
+</aside>
+
+<script src="assets/js/keda-extra-modals.js?v=20261220d" defer></script>
+<script src="assets/js/i18n_ar.js?v=20261220d" defer></script>
+<script src="assets/js/app.js?v=20261220d" defer></script>
+<script src="assets/js/keda-extras.js?v=20261220d" defer></script>
 </body>
 </html>
