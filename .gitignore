@@ -1,0 +1,6 @@
+# local working files (not part of the site)
+preview/
+screenshot*.png
+*.pyc
+__pycache__/
+.DS_Store
