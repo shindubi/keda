@@ -1,6 +1,6 @@
 # 한국-이집트발전협회(KEDA) 공식 홈페이지
 
-사단법인 한국-이집트발전협회(Korean-Egyptian Development Association)의 공식 홈페이지 소스입니다.
+(사) 한국-이집트발전협회(Korean-Egyptian Development Association)의 공식 홈페이지 소스입니다.
 GitHub Pages(`main` 브랜치 루트)로 배포되며, 추후 `www.ekeda.org` 도메인 연결을 전제로 상대 경로만 사용합니다.
 
 ## 구성
@@ -42,4 +42,4 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 추후 `www.ekeda.org` �
 - 주요 보도: 뉴스투데이(2019-03-26), 뉴스1(2017-04-29), 월간조선(2025-09)
 - 로고와 사진의 저작권은 한국-이집트발전협회에 있습니다.
 
-© 사단법인 한국-이집트발전협회(KEDA)
+© (사) 한국-이집트발전협회(KEDA)
