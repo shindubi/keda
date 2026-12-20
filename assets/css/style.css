@@ -187,7 +187,7 @@ html[lang="ar"] .only-ko { display: revert; }
 .hero-intro {
   position: relative; z-index: 1;
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 30px 28px 6px;
+  padding: 12px 28px 6px;
 }
 
 /* Main title lockup: Taegeukgi (left) · association title · Egyptian flag (right) */
@@ -195,18 +195,24 @@ html[lang="ar"] .only-ko { display: revert; }
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
+  justify-items: center;
   column-gap: clamp(12px, 2.6vw, 38px);
   width: 100%;
   max-width: 1160px;
   margin: 0 auto;
+  text-align: center;
 }
-.hero-title-main {
-  min-width: 0; max-width: 100%;
+.hero-title-row > .hero-badge { grid-column: 2; grid-row: 1; }
+.hero-title-row > .hero-flag-kr { grid-column: 1; grid-row: 2; }
+.hero-title-row > .hero-flag-eg { grid-column: 3; grid-row: 2; }
+.hero-title-row > h1 { grid-column: 2; grid-row: 2; min-width: 0; max-width: 100%; text-align: center; }
+.hero-title-sub {
+  grid-column: 2; grid-row: 3; min-width: 0; max-width: 100%;
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
 .hero-flag {
   margin: 0; position: relative;
-  width: clamp(76px, 9vw, 138px);
+  width: clamp(76px, 8.4vw, 124px);
   aspect-ratio: 3 / 2;
   border-radius: 10px;
   overflow: hidden;
@@ -216,7 +222,7 @@ html[lang="ar"] .only-ko { display: revert; }
 }
 .hero-flag img { display: block; width: 100%; height: 100%; object-fit: cover; }
 html[dir="rtl"] .hero-title-row { direction: ltr; }
-html[dir="rtl"] .hero-title-main { direction: rtl; }
+html[dir="rtl"] .hero-title-row > :not(.hero-flag) { direction: rtl; }
 html[lang="ar"] .hero-title .assoc-prefix { display: none; }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 9px;
@@ -231,7 +237,7 @@ html[lang="ar"] .hero-title .assoc-prefix { display: none; }
 .hero-eyebrow::before, .hero-eyebrow::after { content: ""; width: 34px; height: 2px; background: var(--gold-400); border-radius: 2px; }
 .hero h1 {
   font-family: var(--font-serif); font-weight: 900; letter-spacing: -.02em;
-  font-size: clamp(29px, 3.7vw, 54px); line-height: 1.22; margin: 14px 0 0;
+  font-size: clamp(29px, 3.7vw, 54px); line-height: 1.22; margin: 10px 0 0;
   color: var(--navy-900); text-wrap: balance;
 }
 .hero h1 .hl { color: var(--gold-600); }
@@ -665,7 +671,7 @@ html[lang="en"] .hero-lead { font-size: 17.5px; line-height: 1.85; }
   .brand img { width: 40px; height: 40px; }
   .brand-name strong { font-size: 15.5px; }
 
-  .hero-intro { padding: 26px 20px 4px; }
+  .hero-intro { padding: 18px 20px 4px; }
   .hero-title-row { column-gap: clamp(10px, 2.2vw, 22px); }
   .hero-flag { width: clamp(64px, 9vw, 92px); border-radius: 9px; }
   .hero-photo-cap { display: none; }
@@ -1066,18 +1072,17 @@ html[lang="ar"] .tag, html[lang="ar"] .notice-tag { white-space: normal; text-al
 
 /* Hero title lockup on small screens: flags pinned to the upper corners of the title block so the title keeps the full width */
 @media (max-width: 620px) {
-  .hero-title-row { position: relative; display: block; }
-  .hero-title-main { width: 100%; }
+  .hero-title-row { column-gap: 8px; }
+  .hero-title-row > h1, .hero-title-sub { grid-column: 1 / -1; }
+  .hero-title-row > .hero-flag-kr, .hero-title-row > .hero-flag-eg { grid-row: 1; }
+  .hero-title-sub { margin-top: 4px; }
   .hero-flag {
-    position: absolute; top: 2px; width: 50px; aspect-ratio: 3 / 2;
-    border-radius: 8px;
+    width: 50px; border-radius: 8px;
     box-shadow: 0 6px 14px rgba(10, 27, 71, .18), 0 1px 3px rgba(10, 27, 71, .10);
   }
-  .hero-flag-kr { left: 0; }
-  .hero-flag-eg { right: 0; }
 }
 @media (max-width: 360px) {
-  .hero-flag { width: 38px; top: 3px; }
+  .hero-flag { width: 38px; }
   .hero-badge { font-size: 12px; padding: 6px 12px 6px 7px; gap: 7px; }
   .hero-badge img { width: 20px; height: 20px; }
 }
