@@ -114,9 +114,9 @@
 
   /* ---------------- Reception floating player ---------------- */
   var RP = {
-    ko: { src: 'assets/audio/keda_reception_ko.mp3', title: 'KEDA 리셉션 안내', label: 'KEDA 리셉션 음성 안내' },
-    en: { src: 'assets/audio/keda_reception_en.mp3', title: 'KEDA Reception Guide', label: 'KEDA reception audio guide' },
-    ar: { src: 'assets/audio/keda_reception_ar.mp3', title: 'دليل الاستقبال — KEDA', label: 'الدليل الصوتي لاستقبال KEDA' }
+    ko: { src: 'assets/audio/keda_reception_ko.mp3', title: 'KEDA 10년 브리핑 · 4분 55초', label: 'KEDA 10년 브리핑 음성 안내' },
+    en: { src: 'assets/audio/keda_reception_en.mp3', title: 'KEDA · 10 Years in Brief · 4:53', label: 'KEDA 10-year briefing audio guide' },
+    ar: { src: 'assets/audio/keda_reception_ar.mp3', title: 'KEDA — ملخص عشر سنوات · 4:56', label: 'الدليل الصوتي لعشر سنوات من KEDA' }
   };
   var rp = document.getElementById('receptionPlayer');
   if (rp) {

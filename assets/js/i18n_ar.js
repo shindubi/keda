@@ -485,6 +485,8 @@ window.KEDA_AR = (function(){
  "국방정보통신협회": "جمعية الدفاع للاتصالات والمعلومات"
 };
 
+  if (window.KEDA_AR_NEW) { for (var _k in window.KEDA_AR_NEW) { if (window.KEDA_AR_NEW.hasOwnProperty(_k)) { D[norm(_k)] = window.KEDA_AR_NEW[_k]; } } }
+
   function norm(s){ return String(s).replace(/\s+/g,' ').trim(); }
   function hasHangul(s){ return /[\uAC00-\uD7A3]/.test(s); }
 
