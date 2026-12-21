@@ -496,11 +496,11 @@ window.KEDA_AR = (function(){
     var n;
     while ((n = walker.nextNode())) {
       var t = n.nodeValue;
-      if (!t || !hasHangul(t)) { continue; }
       var el = n.parentElement;
       if (!el || el.closest('script,style,noscript')) continue;
       if (el.closest('.only-en')) continue;
       if (lang === 'ar') {
+        if (!t || !hasHangul(t)) continue;
         var key = norm(t);
         if (Object.prototype.hasOwnProperty.call(D, key)) {
           if (typeof n.__ko !== 'string') { try { n.__ko = t; } catch(e){} }
@@ -515,9 +515,9 @@ window.KEDA_AR = (function(){
     Array.prototype.forEach.call(document.querySelectorAll('[alt],[aria-label],[title],[placeholder]'), function(e){
       attrs.forEach(function(a){
         var v = e.getAttribute(a);
-        if (!v || !hasHangul(v)) return;
-        var key = norm(v);
         if (lang === 'ar') {
+          if (!v || !hasHangul(v)) return;
+          var key = norm(v);
           if (Object.prototype.hasOwnProperty.call(D, key)) {
             if (!e.__koAttrs) { try { e.__koAttrs = {}; } catch(err){} }
             if (e.__koAttrs) e.__koAttrs[a] = v;
