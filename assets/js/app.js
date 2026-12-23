@@ -552,7 +552,7 @@
             <li>이희범 명예회장(전 산업자원부 장관), 김덕룡 전 의원 등 140여 명이 참석했습니다.</li>
             <li>이희범 명예회장과 김덕룡 전 의원의 축사, 이집트 측 명예회장인 사미르 대통령 안보고문의 영상 축사가 이어졌습니다.</li>
             <li>글로벌장보고재단, 6223미래포럼과 상호 협력 MOU를 체결했습니다.</li>
-            <li>강웅식 회장의 연임을 참석자 만장일치로 의결했습니다. 부회장에 장정용 교수, 장석모 TIN뉴스 회장, 김칠주 국제행정사, 감사에 배봉원 장로, 정경모 변호사를 선임했습니다.</li>
+            <li>강웅식 회장의 연임을 참석자 만장일치로 의결했습니다. 부회장에 장석모 TIN뉴스 회장, 김칠주 국제행정사, 감사에 배봉원 장로, 정경모 변호사를 선임했습니다.</li>
             <li>아흐메드 아마위 이집트대사관 경제 담당 상무관, 이양구 전 우크라이나 대사, 이석구 UAE 대사, 박웅철 전 예멘 대사, 최종문 전 외교부 차관 등이 참석했습니다.</li>
           </ul>
         `,
@@ -562,7 +562,7 @@
             <li>Some 140 people attended, including honorary president Lee Hee-beom (former Minister of Trade, Industry and Energy) and former lawmaker Kim Deok-ryong.</li>
             <li>Remarks were given by honorary president Lee and former lawmaker Kim, followed by a video message from KEDA's honorary chairman on the Egyptian side, Samir, national security adviser to the President.</li>
             <li>Cooperation MOUs were signed with the Global Jang Bogo Foundation and the 6223 Future Forum.</li>
-            <li>President Kang Woong-sik was re-elected unanimously. Professors Jang Jeong-yong, TIN News chairman Jang Seok-mo and international administrator Kim Chil-joo were named vice presidents; elder Bae Bong-won and lawyer Chung Kyung-mo auditors.</li>
+            <li>President Kang Woong-sik was re-elected unanimously. TIN News chairman Jang Seok-mo and international administrator Kim Chil-joo were named vice presidents; elder Bae Bong-won and lawyer Chung Kyung-mo auditors.</li>
             <li>Among the guests were Ahmed Amawi, commercial counsellor at the Egyptian Embassy, former ambassadors Lee Yang-gu (Ukraine), Lee Seok-gu (UAE) and Park Woong-chul (Yemen), and former Vice Minister of Foreign Affairs Choi Jong-moon.</li>
           </ul>
         `
