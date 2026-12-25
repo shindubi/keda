@@ -348,3 +348,48 @@ html[lang="ar"] .hero .hero-title { font-size: clamp(22px, 3.8vw, 46px); line-he
 /* 2026-12-25: 연혁 타임라인(.timeline.reveal)은 모바일에서 높이가 커 IntersectionObserver 임계치(8%)에
    거의 닿지 못해 숨는 일이 있어, 타임라인만 등장 애니메이션 예외로 항상 보이게 함 */
 .js .timeline.reveal { opacity: 1; transform: none; }
+
+/* ---------- Partner network (2026-12-25) — 주요 협력 공공기관 · 파트너 네트워크 ---------- */
+#partners .pt-group { margin-top: 36px; }
+#partners .pt-group + .pt-group { margin-top: 54px; }
+.pt-group-head { margin-bottom: 18px; }
+.pt-group-head .kicker { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-600); }
+.pt-group-head h4 { font-family: var(--font-serif); font-size: clamp(20px, 2vw, 26px); font-weight: 800; color: var(--navy-900); line-height: 1.38; margin-top: 6px; }
+.pt-group-head p { margin-top: 8px; font-size: 15px; line-height: 1.72; color: var(--ink-soft); max-width: 980px; }
+.pt-grid { display: grid; gap: 20px; align-items: stretch; }
+.pt-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pt-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pt-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .22s ease, box-shadow .22s ease; }
+.pt-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.pt-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0a1b47; }
+.pt-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform .35s ease; }
+.pt-media:hover img { transform: scale(1.045); }
+.pt-media.pt-media-contain { background: #fff; border-bottom: 1px solid var(--line); }
+.pt-media.pt-media-contain img { object-fit: contain; padding: 16px 22px; }
+.pt-yt-badge { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(204, 20, 20, .94); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .02em; line-height: 1.5; box-shadow: 0 2px 10px rgba(0, 0, 0, .28); pointer-events: none; }
+.pt-yt-play { font-size: 10px; line-height: 1; }
+html[dir="rtl"] .pt-yt-badge { left: auto; right: 12px; }
+.pt-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.pt-role { font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: var(--gold-600); }
+.pt-body h4 { margin: 6px 0 8px; font-size: 18px; font-weight: 800; line-height: 1.42; color: var(--navy-900); }
+.pt-body p { font-size: 14px; line-height: 1.68; color: var(--ink-soft); }
+.pt-video { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--gold-100, #f7eeda); font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--navy-900); }
+.pt-video .pt-yt-play { color: #c81414; margin-right: 6px; }
+html[dir="rtl"] .pt-video .pt-yt-play { margin-right: 0; margin-left: 6px; }
+.pt-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
+.pt-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--navy-900); font-size: 13px; font-weight: 800; line-height: 1.4; text-decoration: none; transition: background .2s, border-color .2s, color .2s; }
+.pt-link:hover { background: var(--gold-100); border-color: var(--gold-400); color: var(--navy-900); }
+.pt-link-yt { border-color: #efb9b9; color: #a81818; }
+.pt-link-yt:hover { background: #fdeeee; border-color: #d92626; color: #8d1414; }
+.pt-link .pt-yt-play { color: #c81414; }
+.pt-note { margin-top: 26px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+html[lang="ar"] .pt-body h4, html[lang="ar"] .pt-group-head h4 { font-family: "Cairo", "Noto Sans Arabic", var(--font-serif); }
+html[lang="ar"] .pt-group-head .kicker { text-transform: none; }
+@media (max-width: 1100px) {
+  .pt-grid-4, .pt-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .pt-grid-4, .pt-grid-3 { grid-template-columns: 1fr; }
+  .pt-body { padding: 16px 16px 18px; }
+  .pt-links { padding-top: 12px; }
+}
