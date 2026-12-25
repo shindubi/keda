@@ -933,7 +933,7 @@ body, .section-alt, .section-notices, .site-header, .site-footer, .section-navy,
 .node-president .node-role { color: var(--gold-300); }
 .node-president strong { color: #fff; font-size: 24px; }
 .node-president .node-sub { color: rgba(255, 255, 255, .82); }
-.node-president img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: top center; border: 2px solid var(--gold-300); margin-bottom: 2px; }
+.node-president img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center 42%; border: 2px solid var(--gold-300); margin-bottom: 2px; }
 .org-node img.node-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: top center; border: 2px solid var(--gold-300); margin-bottom: 2px; background: var(--gold-100); }
 .org-branch { position: relative; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; text-align: center; display: flex; flex-direction: column; gap: 3px; box-shadow: var(--shadow-sm); }
 .org-branch strong { font-size: 15px; font-weight: 800; color: var(--navy-800); line-height: 1.4; }
