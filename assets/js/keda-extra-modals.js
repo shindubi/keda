@@ -264,7 +264,7 @@ window.KEDA_EXTRA_MODALS = {
         <figure class="m-figure"><img src="assets/img/gallery/aoi-mouktar-2025.jpg" width="1300" height="731" loading="lazy" alt="AOI 목타르 회장 면담"><figcaption>AOI 목타르 회장 면담 (2025. 7, 카이로)</figcaption></figure>
         <ul>
           <li>7월: 하드후드 전 주지사 방한(5박 7일) — 기업인 상담, 고려대 중동이슬람센터 세미나 등</li>
-          <li>7월 8일: 제58차 방문단(협회장·EDENA 대표) 카이로 도착 — 삼성물산·BEK 그룹·대통령 고문 EKH 사미르 회장·AOI 목타르 회장 면담</li>
+          <li>7월 8일: 제58차 방문단(협회장·EDENA 대표) 카이로 도착 — 삼성물산·BEK 그룹·이집트 발전협회 사무총장 사미르·AOI 목타르 회장 면담</li>
           <li>9월: 이브라힘 마흐렙 전 총리 방한 — 2025 세계지식포럼(WKF) 키노트, 고려대 중동이슬람센터 공동 한-이집트 수교 30주년 기념행사, 엘시시 대통령 전기 출판기념회</li>
         </ul>
         <figure class="m-figure"><img src="assets/img/gallery/mahlab-visit-2025.jpg" width="1300" height="731" loading="lazy" alt="이브라힘 마흐렙 전 총리 방한"><figcaption>이브라힘 마흐렙 전 총리 방한 (2025. 9)</figcaption></figure>
@@ -274,7 +274,7 @@ window.KEDA_EXTRA_MODALS = {
         <figure class="m-figure"><img src="assets/img/gallery/aoi-mouktar-2025.jpg" width="1300" height="731" loading="lazy" alt="Meeting with AOI Chairman Mokhtar"><figcaption>Meeting with AOI Chairman Mokhtar (Jul 2025, Cairo)</figcaption></figure>
         <ul>
           <li>July: former Governor Haddoud visits Korea (five nights) — meetings with business leaders and a Korea University seminar</li>
-          <li>8 July: 58th delegation (President Kang and EDENA CEO) arrives in Cairo — meetings with Samsung C&amp;T, BEK Group, presidential adviser EKH Samir and AOI Chairman Mokhtar</li>
+          <li>8 July: 58th delegation (President Kang and EDENA CEO) arrives in Cairo — meetings with Samsung C&amp;T, BEK Group, Secretary General of the Egyptian Development Association Samir and AOI Chairman Mokhtar</li>
           <li>September: former Prime Minister Ibrahim Mahlab in Korea — keynote at the 2025 World Knowledge Forum, Korea–Egypt 30th-anniversary event with Korea University, and the el-Sisi biography launch</li>
         </ul>
         <figure class="m-figure"><img src="assets/img/gallery/mahlab-visit-2025.jpg" width="1300" height="731" loading="lazy" alt="Former Prime Minister Mahlab in Korea"><figcaption>Former Prime Minister Ibrahim Mahlab in Korea (Sep 2025)</figcaption></figure>
