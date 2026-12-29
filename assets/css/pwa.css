@@ -1,0 +1,111 @@
+/* ==========================================================================
+   KEDA — PWA 앱 설치 버튼 · iOS 설치 안내 모달
+   ========================================================================== */
+
+.pwa-install {
+  position: fixed;
+  right: 20px;
+  bottom: 92px;
+  z-index: 310;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--navy-800), var(--navy-900));
+  border: 1px solid rgba(233, 201, 124, .55);
+  box-shadow: 0 14px 34px rgba(10, 27, 71, .28);
+  animation: pwaInstallIn .45s cubic-bezier(.2, .7, .3, 1) both;
+}
+.pwa-install[hidden] { display: none !important; }
+@keyframes pwaInstallIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.pwa-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  padding: 9px 12px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease;
+}
+.pwa-install-btn:hover { background: rgba(255, 255, 255, .1); }
+.pwa-install-ic { font-size: 16px; line-height: 1; }
+
+.pwa-install-x {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, .72);
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.pwa-install-x:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+
+html[dir="rtl"] .pwa-install { right: auto; left: 20px; }
+
+/* ---------- iOS 설치 안내 모달 ---------- */
+.pwa-modal .modal-dialog { width: min(520px, 100%); }
+.pwa-steps {
+  list-style: none;
+  margin: 6px 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.pwa-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f6f8fd;
+  border: 1px solid var(--line);
+}
+.pwa-steps .pwa-num {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--navy-900);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1;
+}
+.pwa-steps p { margin: 0; font-size: 15.8px; line-height: 1.7; color: var(--ink-soft); }
+.pwa-steps b { color: var(--navy-900); font-weight: 800; }
+.pwa-modal .modal-body .m-note { margin-bottom: 0; }
+body.pwa-modal-open { overflow: hidden; }
+
+/* ---------- 3개 언어 표시 (설치 UI 안에서만) ---------- */
+html[lang="ko"] .pwa-ui .only-ar,
+html[lang="en"] .pwa-ui .only-ar { display: none !important; }
+html[lang="ar"] .pwa-ui .only-ko,
+html[lang="ar"] .pwa-ui .only-en { display: none !important; }
+html[lang="ar"] .pwa-ui .only-ar { display: inline; }
+
+@media (max-width: 960px) {
+  .pwa-install { right: 12px; bottom: 86px; }
+  html[dir="rtl"] .pwa-install { left: 12px; }
+  .pwa-install-btn { font-size: 13.5px; padding: 8px 10px; gap: 6px; }
+}
+@media print {
+  .pwa-install { display: none !important; }
+}

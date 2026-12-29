@@ -24,13 +24,19 @@
 <meta name="twitter:image" content="https://www.ekeda.org/assets/img/og-image.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KEDA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/img/logo-small.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Serif+KR:wght@600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap">
 <link rel="stylesheet" href="assets/css/style.css?v=20261226b">
 <link rel="stylesheet" href="assets/css/keda-v2.css?v=20261226b">
+<link rel="stylesheet" href="assets/css/pwa.css?v=20261230a">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');try{var l=localStorage.getItem('keda-lang');if(l==='en'||l==='ar'){d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';}var t=localStorage.getItem('keda-theme');if(t){d.setAttribute('data-theme',t);}}catch(e){}})();
 </script>
@@ -2280,5 +2286,35 @@
 <script src="assets/js/app.js?v=20261226b" defer></script>
 <script src="assets/js/keda-extras.js?v=20261226b" defer></script>
 <script src="assets/js/keda-v2.js?v=20261226b" defer></script>
+<script src="assets/js/pwa.js?v=20261230a" defer></script>
+
+<!-- ================= PWA 앱 설치 ================= -->
+<div class="pwa-install pwa-ui" id="pwaInstall" hidden>
+  <button type="button" class="pwa-install-btn" id="pwaInstallBtn">
+    <span class="pwa-install-ic" aria-hidden="true">📱</span>
+    <span class="only-ko">앱으로 설치하기</span><span class="only-en">Install app</span><span class="only-ar" lang="ar">تثبيت التطبيق</span>
+  </button>
+  <button type="button" class="pwa-install-x" id="pwaInstallClose" aria-label="닫기">×</button>
+</div>
+
+<div class="modal pwa-modal pwa-ui" id="pwaModal" aria-hidden="true">
+  <div class="modal-backdrop" data-pwa-close></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
+    <button type="button" class="modal-close" data-pwa-close aria-label="닫기">×</button>
+    <div class="modal-head">
+      <span class="modal-kicker"><span class="only-ko">앱 설치 안내</span><span class="only-en">Install guide</span><span class="only-ar" lang="ar">دليل التثبيت</span></span>
+      <h3 id="pwaModalTitle"><span class="only-ko">홈 화면에 앱으로 설치하기</span><span class="only-en">Add KEDA to your Home Screen</span><span class="only-ar" lang="ar">إضافة KEDA إلى الشاشة الرئيسية</span></h3>
+    </div>
+    <div class="modal-body">
+      <p class="m-lead"><span class="only-ko">아이폰·아이패드의 Safari에서 아래 순서대로 누르면 홈 화면에 KEDA 앱 아이콘이 생깁니다.</span><span class="only-en">On iPhone or iPad (Safari), follow these steps to add the KEDA app to your Home Screen.</span><span class="only-ar" lang="ar">على iPhone أو iPad عبر متصفح Safari، اتبع الخطوات التالية لإضافة تطبيق KEDA إلى الشاشة الرئيسية.</span></p>
+      <ol class="pwa-steps">
+        <li><span class="pwa-num" aria-hidden="true">1</span><p><span class="only-ko">화면 아래(또는 위)의 <b>공유 버튼(□↑)</b>을 누릅니다.</span><span class="only-en">Tap the <b>Share button (□↑)</b> in the browser toolbar.</span><span class="only-ar" lang="ar">اضغط زر <b>المشاركة (□↑)</b> في شريط المتصفح.</span></p></li>
+        <li><span class="pwa-num" aria-hidden="true">2</span><p><span class="only-ko">목록을 내려 <b>‘홈 화면에 추가’</b>를 선택합니다.</span><span class="only-en">Scroll the list and choose <b>“Add to Home Screen”</b>.</span><span class="only-ar" lang="ar">مرّر القائمة واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</span></p></li>
+        <li><span class="pwa-num" aria-hidden="true">3</span><p><span class="only-ko">오른쪽 위의 <b>‘추가’</b>를 누르면 설치가 끝납니다.</span><span class="only-en">Tap <b>“Add”</b> at the top right — that’s it.</span><span class="only-ar" lang="ar">اضغط <b>«إضافة»</b> في أعلى اليمين، وينتهي التثبيت.</span></p></li>
+      </ol>
+      <p class="m-note"><span class="only-ko">Safari가 아닌 다른 브라우저로 보고 있다면 Safari에서 이 페이지를 다시 열어 주세요.</span><span class="only-en">If you are not using Safari, open this page in Safari and follow the same steps.</span><span class="only-ar" lang="ar">إذا كنت تستعرض الصفحة بمتصفح غير Safari، فافتحها في Safari ثم اتبع الخطوات نفسها.</span></p>
+    </div>
+  </div>
+</div>
 </body>
 </html>
