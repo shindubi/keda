@@ -421,3 +421,53 @@ html[dir="rtl"] .alaa-people { padding-left: 0; padding-right: 18px; }
 @media (max-width: 860px) {
   .founding-episode, .alaa-profile-grid { grid-template-columns: 1fr; gap: 22px; }
 }
+
+/* ==========================================================================
+   KEDA E-Book (trilingual flipbook) under the hero numbers +
+   office maps (Korea office above, Cairo AGLC office below)  — 2027-01-01
+   ========================================================================== */
+
+/* ---------- e-book section: right below the hero 2015 / 50+ / 30+ / 200+ stats ---------- */
+.hero-ebook { margin-top: 46px; padding-top: 38px; border-top: 1px solid var(--line); }
+.hero-ebook-head { max-width: 860px; margin: 0 auto 22px; text-align: center; }
+.hero-ebook-head h2 {
+  font-family: var(--font-serif); font-weight: 800; letter-spacing: -.015em;
+  font-size: clamp(23px, 2.4vw, 32px); line-height: 1.32; color: var(--navy-900);
+  margin: 10px 0 8px; text-wrap: balance;
+}
+.hero-ebook-head .hero-ebook-sub { font-size: 16px; line-height: 1.8; color: var(--muted); }
+.hero-ebook .only-ar, .office-maps .only-ar, .office-card .only-ar { display: none !important; }
+html[lang="ar"] .hero-ebook .only-ar,
+html[lang="ar"] .office-maps .only-ar,
+html[lang="ar"] .office-card .only-ar { display: block !important; }
+html[lang="ar"] .hero-ebook .only-ko,
+html[lang="ar"] .office-maps .only-ko { display: none !important; }
+
+/* ---------- office maps (contact / offices block) ---------- */
+.office-maps { display: grid; gap: 18px; margin-top: 22px; }
+.office-map {
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--surface); padding: 18px 20px 14px; box-shadow: var(--shadow-sm);
+}
+.office-map-head { margin-bottom: 10px; }
+.office-map-head h4 { font-family: var(--font-serif); font-size: 19px; font-weight: 800; color: var(--navy-900); margin: 0 0 4px; }
+.office-map-addr { font-size: 14.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.6; }
+.office-map-frame {
+  position: relative; width: 100%; height: 250px; border-radius: 12px;
+  overflow: hidden; border: 1px solid var(--line); background: var(--gold-100);
+}
+.office-map-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.office-map-link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+  font-size: 14px; font-weight: 700; color: var(--navy-700);
+}
+.office-map-link:hover { color: var(--gold-600); }
+.office-sub-ar { font-size: 14px; line-height: 1.7; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .hero-ebook { margin-top: 34px; padding-top: 28px; }
+  .hero-ebook-head { margin-bottom: 16px; }
+  .hero-ebook-head .hero-ebook-sub { font-size: 14.5px; line-height: 1.7; }
+  .office-map { padding: 14px 14px 12px; }
+  .office-map-frame { height: 210px; }
+}

@@ -1,0 +1,280 @@
+/* ==========================================================================
+   KEDA E-Book / Flipbook widget  (pure CSS, no external libraries)
+   16:9 fixed stage, 3D page turn (perspective + rotateY + spine/sheen shadows)
+   ========================================================================== */
+.keda-book{
+  --kb-navy:#0e3a75;
+  --kb-navy-deep:#0a2749;
+  --kb-orange:#f2a560;
+  --kb-paper:#f7f4ee;
+  --kb-ink:#1d2b3a;
+  --kb-curl:56px;               /* page-curl (dog-ear) corner size — mobile 40px */
+  position:relative;
+  direction:ltr;                /* keep LTR geometry even when the host page is RTL (AR site) */
+  width:100%;
+  max-width:1060px;             /* PC 랜딩에서 큼직하게 (스티어링: ~980–1100px) */
+  margin:0 auto;
+  font-family:"Noto Sans KR","Noto Sans Arabic","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  color:var(--kb-ink);
+  -webkit-user-select:none; user-select:none;
+  touch-action:pan-y;
+}
+.keda-book[data-dir="rtl"]{direction:rtl;}
+.keda-book *{box-sizing:border-box;}
+
+/* ---------- toolbar (language tabs + actions) ---------- */
+.kb-toolbar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin-bottom:12px; flex-wrap:wrap;
+}
+.kb-tabs{display:inline-flex; border:1px solid #c9d4e2; border-radius:999px; overflow:hidden; background:#fff;}
+.kb-tab{
+  appearance:none; border:0; background:transparent; cursor:pointer;
+  padding:9px 18px; font-size:15px; font-weight:600; color:#48607a;
+  border-right:1px solid #dbe3ec; transition:background .2s,color .2s;
+  font-family:inherit; line-height:1.1;
+}
+.kb-tab:last-child{border-right:0;}
+.kb-tab[aria-selected="true"]{background:var(--kb-navy); color:#fff;}
+.kb-tab:hover:not([aria-selected="true"]){background:#eef3f9;}
+.kb-actions{display:flex; gap:8px; align-items:center;}
+.kb-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:8px 14px; border-radius:8px; border:1px solid #c9d4e2; background:#fff;
+  color:#1b3860; font-size:14px; font-weight:600; text-decoration:none; cursor:pointer;
+  transition:background .2s,box-shadow .2s; font-family:inherit;
+}
+.kb-btn:hover{background:#f1f5fa; box-shadow:0 1px 4px rgba(15,45,90,.12);}
+.kb-btn svg{width:16px;height:16px;flex:0 0 auto;}
+/* sound on/off toggle (page-turn sound) */
+.kb-snd{padding:8px 10px;}
+.kb-snd .kb-ico{display:inline-flex;align-items:center;justify-content:center;}
+.kb-snd .kb-ico svg{width:18px;height:18px;}
+.kb-snd .kb-ico-off{display:none;}
+.kb-snd.is-off{color:#8fa1b8;}
+.kb-snd.is-off .kb-ico-on{display:none;}
+.kb-snd.is-off .kb-ico-off{display:inline-flex;}
+
+/* ---------- stage ---------- */
+.kb-stage{
+  position:relative; width:100%; outline:none;
+  filter:drop-shadow(0 16px 22px rgba(9,27,58,.22));
+}
+.kb-viewport{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;              /* 정확한 16:9 고정 (스티어링) */
+  perspective:2200px;
+  perspective-origin:50% 50%;
+  -webkit-perspective:2200px;
+  background:#0b2342;
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+  transform:translateZ(0);
+}
+.kb-static{position:absolute; inset:0;}
+.kb-static picture, .kb-static img{display:block; width:100%; height:100%;}
+.kb-static img{object-fit:contain; background:#0b2342;}   /* 16:9 원본 그대로, 왜곡/잘림 없음 */
+
+.kb-base{z-index:1;}
+.kb-under{z-index:0;}
+
+/* the turning sheet */
+.kb-leaf{
+  position:absolute; inset:0; z-index:4;
+  display:none;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+  will-change:transform;
+  transform-origin:right center;         /* JS가 켜는 쪽에 맞춰 바꿈 */
+  transition:transform .78s cubic-bezier(.32,.04,.22,1);
+  pointer-events:none;
+}
+.kb-leaf.on{display:block;}
+.kb-face{
+  position:absolute; inset:0; overflow:hidden;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  background:#fff;
+}
+.kb-face img{display:block; width:100%; height:100%; object-fit:contain; background:#0b2342;}
+.kb-front{transform:rotateY(0deg);}
+.kb-back{
+  transform:rotateY(180deg);
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+    linear-gradient(135deg,#f4efe6 0%,#e9e2d5 55%,#ded5c5 100%);
+}
+/* dynamic shading while the sheet turns */
+.kb-face::after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:var(--shade,0);
+  transition:opacity .12s linear;
+}
+.kb-front::after{background:linear-gradient(to left, rgba(4,14,30,.42) 0%, rgba(4,14,30,.18) 18%, rgba(4,14,30,0) 52%);}
+.kb-back::after{background:linear-gradient(to right, rgba(4,14,30,.35) 0%, rgba(4,14,30,.12) 22%, rgba(4,14,30,0) 55%);}
+
+/* shadow that falls on the page beneath, and the book-spine crease */
+.kb-cast{
+  position:absolute; top:0; bottom:0; width:46%; z-index:2; pointer-events:none; opacity:0;
+  transition:opacity .3s ease;
+}
+.kb-cast.left{left:0; background:linear-gradient(to right, rgba(2,10,24,.45), rgba(2,10,24,0));}
+.kb-cast.right{right:0; background:linear-gradient(to left, rgba(2,10,24,.45), rgba(2,10,24,0));}
+.kb-cast.on{opacity:1;}
+.kb-spine{
+  position:absolute; top:0; bottom:0; width:26px; z-index:3; pointer-events:none; opacity:0;
+  transition:opacity .3s ease;
+  background:linear-gradient(to right, rgba(0,0,0,0), rgba(6,16,32,.35) 45%, rgba(255,255,255,.28) 52%, rgba(0,0,0,0));
+}
+.kb-spine.on{opacity:1;}
+.kb-spine.left{left:0;}
+.kb-spine.right{right:0;}
+
+/* glossy sheen sweeping across the turning page */
+.kb-sheen{
+  position:absolute; inset:0; z-index:6; pointer-events:none; opacity:0;
+  background:linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.42) 50%, rgba(255,255,255,0) 62%);
+  transform:translateX(-70%);
+}
+.kb-sheen.on{animation:kbSheen .78s cubic-bezier(.32,.04,.22,1) both;}
+@keyframes kbSheen{
+  0%{opacity:0; transform:translateX(-75%);}
+  18%{opacity:.9;}
+  70%{opacity:.55;}
+  100%{opacity:0; transform:translateX(75%);}
+}
+
+/* arrows */
+.kb-arrow{
+  position:absolute; top:50%; z-index:8; transform:translateY(-50%);
+  width:52px; height:52px; border-radius:50%; border:0; cursor:pointer;
+  background:rgba(12,36,70,.62); color:#fff; font-size:30px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 14px rgba(4,16,36,.35), inset 0 0 0 1px rgba(255,255,255,.22);
+  transition:background .2s, transform .2s, opacity .2s;
+  -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+}
+.kb-arrow:hover{background:rgba(14,58,117,.92); transform:translateY(-50%) scale(1.06);}
+.kb-arrow:disabled{opacity:.25; cursor:default;}
+.kb-arrow.kb-prev{left:14px;}
+.kb-arrow.kb-next{right:14px;}
+/* RTL (العربية): the book reads right-to-left, so the arrows swap sides and point the other way */
+.keda-book[data-dir="rtl"] .kb-arrow.kb-prev{left:auto; right:14px;}
+.keda-book[data-dir="rtl"] .kb-arrow.kb-next{right:auto; left:14px;}
+.keda-book[data-dir="rtl"] .kb-arrow svg{transform:scaleX(-1);}
+.kb-arrow svg{width:22px; height:22px; display:block;}
+
+/* ---------- page-curl corner cue (dog-ear): bottom-right, mirrored to bottom-left in RTL ---------- */
+.kb-curl{
+  position:absolute; right:0; bottom:0; z-index:7;
+  width:var(--kb-curl); height:var(--kb-curl);
+  padding:0; border:0; margin:0; background:transparent; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .35s ease;
+}
+.kb-curl.off{opacity:0; pointer-events:none;}
+/* the peeled-away corner: shadow + a hint of the next sheet lying underneath */
+.kb-curl-under{
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(4,14,30,0) 32%, rgba(4,14,30,.30) 55%, rgba(3,10,24,.82) 100%);
+  clip-path:polygon(100% 42%, 100% 100%, 42% 100%);
+  border-bottom-right-radius:12px;
+  transition:clip-path .28s cubic-bezier(.3,.7,.3,1);
+}
+/* the lifted flap — the pale back of the paper corner, with a soft shadow on the page below */
+.kb-curl-flap{
+  position:absolute; inset:0;
+  background:linear-gradient(315deg, #c9c2b1 0%, #e4dccb 26%, #f5f0e6 58%, #ffffff 100%);
+  clip-path:polygon(100% 42%, 42% 42%, 42% 100%);
+  filter:drop-shadow(-2px 2px 3px rgba(4,14,30,.38));
+  transition:clip-path .28s cubic-bezier(.3,.7,.3,1), filter .28s ease;
+}
+.kb-curl:hover .kb-curl-flap, .kb-curl:focus-visible .kb-curl-flap{
+  clip-path:polygon(100% 33%, 33% 33%, 33% 100%);
+  filter:drop-shadow(-3px 3px 6px rgba(4,14,30,.46));
+}
+.kb-curl:hover .kb-curl-under, .kb-curl:focus-visible .kb-curl-under{
+  clip-path:polygon(100% 33%, 100% 100%, 33% 100%);
+}
+.kb-curl:focus-visible{outline:none;}
+.keda-book[data-dir="rtl"] .kb-curl{right:auto; left:0; transform:scaleX(-1);}
+
+/* first-visit hint (pulsing) — kept clear of the page-curl corner */
+.kb-hint{
+  position:absolute; z-index:9; right:calc(var(--kb-curl) + 16px); bottom:14px;
+  display:flex; align-items:center; gap:10px;
+  padding:10px 18px; border-radius:999px;
+  background:rgba(10,34,68,.82); color:#fff; font-size:15px; font-weight:600; letter-spacing:-.01em;
+  box-shadow:0 6px 18px rgba(4,16,36,.35);
+  pointer-events:none; opacity:1; transition:opacity .6s ease, transform .6s ease;
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  white-space:nowrap;
+}
+.kb-hint .kb-hint-ico{display:inline-block; animation:kbNudge 1.35s ease-in-out infinite;}
+.kb-hint.gone{opacity:0; transform:translateY(8px);}
+.keda-book[data-dir="rtl"] .kb-hint{right:auto; left:calc(var(--kb-curl) + 16px);}
+@keyframes kbNudge{
+  0%,100%{transform:translateX(0); opacity:.75;}
+  50%{transform:translateX(10px); opacity:1;}
+}
+.keda-book[data-dir="rtl"] .kb-hint .kb-hint-ico{animation-name:kbNudgeRtl;}
+@keyframes kbNudgeRtl{
+  0%,100%{transform:translateX(0); opacity:.75;}
+  50%{transform:translateX(-10px); opacity:1;}
+}
+.keda-book[data-dir="rtl"] .kb-hint, .keda-book[data-dir="rtl"] .kb-toolbar, .keda-book[data-dir="rtl"] .kb-footer{direction:rtl;}
+
+/* ---------- footer: counter + slider ---------- */
+.kb-footer{
+  display:flex; align-items:center; gap:16px;
+  margin-top:14px; padding:0 4px;
+}
+.kb-count{
+  flex:0 0 auto; min-width:74px; text-align:center; direction:ltr; unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums; font-weight:700; font-size:16px; color:#12355f;
+  background:#fff; border:1px solid #c9d4e2; border-radius:8px; padding:6px 10px;
+}
+.kb-slider{
+  flex:1 1 auto; -webkit-appearance:none; appearance:none; height:6px; border-radius:6px;
+  background:linear-gradient(to right, var(--kb-navy) 0%, var(--kb-navy) var(--kb-fill,0%), #d5dde8 var(--kb-fill,0%), #d5dde8 100%);
+  outline:none; cursor:pointer;
+}
+.keda-book[data-dir="rtl"] .kb-slider{direction:rtl;}
+.kb-slider::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:18px; height:18px; border-radius:50%;
+  background:#fff; border:3px solid var(--kb-navy); box-shadow:0 1px 4px rgba(9,27,58,.35); cursor:pointer;
+}
+.kb-slider::-moz-range-thumb{width:14px; height:14px; border-radius:50%; background:#fff; border:3px solid var(--kb-navy); cursor:pointer;}
+.kb-slider:focus-visible{box-shadow:0 0 0 3px rgba(20,80,160,.25);}
+
+/* ---------- fullscreen ---------- */
+.keda-book:fullscreen{
+  max-width:none; width:100vw; height:100vh; padding:18px 20px 14px;
+  background:#0a1d38; color:#e8eef6; display:flex; flex-direction:column; justify-content:center;
+}
+.keda-book:fullscreen .kb-stage{width:min(100%, calc((100vh - 160px) * 16 / 9)); margin:0 auto;}
+.keda-book:fullscreen .kb-count{background:#12305a; color:#fff; border-color:#2b4c7a;}
+.keda-book:fullscreen .kb-btn{background:#12305a; color:#fff; border-color:#2b4c7a;}
+.keda-book:fullscreen .kb-tab{color:#b9cee8;}
+.keda-book:fullscreen .kb-tab[aria-selected="true"]{background:#f2a560; color:#1d1202;}
+.keda-book:fullscreen .kb-tabs{background:#12305a; border-color:#2b4c7a;}
+.keda-book:fullscreen .kb-footer{width:min(100%, calc((100vh - 160px) * 16 / 9)); margin:14px auto 0;}
+
+@media (max-width:640px){
+  .keda-book{--kb-curl:40px;}
+  .kb-arrow{width:42px; height:42px;}
+  .kb-arrow.kb-prev{left:8px;} .kb-arrow.kb-next{right:8px;}
+  .keda-book[data-dir="rtl"] .kb-arrow.kb-prev{left:auto; right:8px;}
+  .keda-book[data-dir="rtl"] .kb-arrow.kb-next{right:auto; left:8px;}
+  /* on phones keep the hint small and centred at the bottom edge of the page */
+  .kb-hint{right:auto; left:50%; bottom:8px; transform:translateX(-50%); font-size:11.5px; padding:5px 10px; gap:5px; background:rgba(10,34,68,.78);}
+  .kb-hint.gone{transform:translateX(-50%) translateY(8px);}
+  .keda-book[data-dir="rtl"] .kb-hint{left:50%; right:auto;}
+  .kb-tab{padding:8px 13px; font-size:14px;}
+  .kb-footer{gap:10px;}
+  .kb-count{min-width:64px; font-size:14px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .kb-leaf{transition:opacity .25s linear;}
+  .kb-sheen.on, .kb-hint .kb-hint-ico{animation:none;}
+}

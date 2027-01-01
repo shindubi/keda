@@ -35,8 +35,9 @@
 <link rel="preload" as="image" href="assets/img/logo-small.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Serif+KR:wght@600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap">
 <link rel="stylesheet" href="assets/css/style.css?v=20270101a">
-<link rel="stylesheet" href="assets/css/keda-v2.css?v=20270101a">
+<link rel="stylesheet" href="assets/css/keda-v2.css?v=20270101e">
 <link rel="stylesheet" href="assets/css/pwa.css?v=20261230a">
+<link rel="stylesheet" href="ebook/keda-ebook.css?v=20270101e">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');try{var l=localStorage.getItem('keda-lang');if(l==='en'||l==='ar'){d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';}var t=localStorage.getItem('keda-theme');if(t){d.setAttribute('data-theme',t);}}catch(e){}})();
 </script>
@@ -161,6 +162,28 @@
       <li><strong>30+</strong><span class="only-ko">현지 기관·기업과 MOU</span><span class="only-en">MOUs with Egyptian partners</span></li>
       <li><strong>200+</strong><span class="only-ko">개인 회원 · 30여 개 기업회원사</span><span class="only-en">individual members · 30+ corporate members</span></li>
     </ul>
+
+    <!-- KEDA 3개국어 전자북 (32쪽 · 16:9 플립북) — 히어로 숫자 줄 바로 아래 -->
+    <div class="hero-ebook" id="home-ebook">
+      <div class="hero-ebook-head">
+        <p class="eyebrow">KEDA E-Book</p>
+        <h2 class="only-ko">KEDA 소개 — 3개국어 전자북</h2>
+        <h2 class="only-en">About KEDA — Trilingual E-Book</h2>
+        <h2 class="only-ar" lang="ar" dir="rtl">تعريف بكيدا — كتيّب إلكتروني بثلاث لغات</h2>
+        <p class="hero-ebook-sub only-ko">2026년 5월 공식 소개 자료(32쪽)를 책장 넘기듯 좌우로 넘겨 보실 수 있습니다.</p>
+        <p class="hero-ebook-sub only-en">Flip through the official 32-page introduction (May 2026) page by page, just as you would turn the pages of a book.</p>
+        <p class="hero-ebook-sub only-ar" lang="ar" dir="rtl">تصفّحوا الكتيّب التعريفي الرسمي (٣٢ صفحة، مايو ٢٠٢٦) صفحةً بصفحة كما لو كنتم تقلبون صفحات كتاب.</p>
+      </div>
+      <div class="keda-book"
+           data-lang="ko"
+           data-page="1"
+           data-pages="32"
+           data-img-base="ebook/"
+           data-img-ver="20270101e"
+           data-pdf-base="ebook/pdf/"
+           data-pdf-prefix="KEDA_Introduction_"
+           data-pdf-suffix="_20260519.pdf"></div>
+    </div>
 
     <nav class="hero-quicklinks" aria-label="주요 섹션 바로가기">
       <a href="#/about/founding2015"><span><span class="num">01</span> <span class="only-ko">창립총회·비전</span><span class="only-en">Founding 2015</span></span><span aria-hidden="true">→</span></a>
@@ -2114,15 +2137,47 @@
         </article>
         <article class="office-card">
           <span class="office-flag" aria-hidden="true"><img src="assets/img/flags/flag-eg.svg" width="38" height="26" alt="" loading="lazy"></span>
-          <h4 class="only-ko">이집트 KEDA 사무실</h4><h4 class="only-en">KEDA office in Egypt</h4>
-          <p class="office-addr only-ko">이집트 현지 — KEDA Egypt · Badr University in Cairo (BUC) 캠퍼스, Entertainment Area, Badr City, Cairo, Egypt</p>
-          <p class="office-addr only-en">Egypt — KEDA Egypt · Badr University in Cairo (BUC), Entertainment Area, Badr City, Cairo, Egypt</p>
-          <p class="office-sub only-ko">KEDA Egypt · Badr University in Cairo (BUC), Entertainment Area, Badr City, Cairo, Egypt</p>
-          <p class="office-sub only-en">KEDA Egypt · Badr University in Cairo (BUC), Entertainment Area, Badr City, Cairo, Egypt</p>
+          <h4 class="only-ko">이집트 카이로 현지 사무실 (AGLC)</h4><h4 class="only-en">Cairo Office, Egypt (AGLC)</h4>
+          <p class="office-addr only-ko">이집트 현지 — AGLC (Intellectual Property &amp; Arbitration) · 51 Abdel Hamid Badawy Street, Sheraton Airport, Heliopolis, Cairo, Egypt</p>
+          <p class="office-addr only-en">Egypt — AGLC (Intellectual Property &amp; Arbitration) · 51 Abdel Hamid Badawy Street, Sheraton Airport, Heliopolis, Cairo, Egypt</p>
+          <p class="office-sub only-ko">51 Abdel Hamid Badawy Street, Sheraton Airport, Heliopolis, Cairo, Egypt</p>
+          <p class="office-sub only-en">51 Abdel Hamid Badawy Street, Sheraton Airport, Heliopolis, Cairo, Egypt</p>
+          <p class="office-sub office-sub-ar only-ar" lang="ar" dir="rtl">٥١ شارع عبد الحميد بدوي، شيراتون المطار، مصر الجديدة، القاهرة، مصر</p>
         </article>
       </div>
-      <p class="office-note only-ko">한국 본사 주소는 2026년 12월 협약서에 기재된 사무소 주소이며, 이집트 현지 사무소는 자매단체 KEDA Egypt가 자리한 바드르대학교(BUC) 캠퍼스 기준입니다.</p>
-      <p class="office-note only-en">The Korea office address is that given in the December 2026 agreements; the Egypt office is at Badr University in Cairo (BUC), home of KEDA Egypt.</p>
+      <p class="office-note only-ko">한국 본사 주소는 2026년 12월 협약서에 기재된 사무소 주소이며, 이집트 현지 사무소는 자매결연 이집트 로펌 AGLC(Intellectual Property &amp; Arbitration) 소재지입니다.</p>
+      <p class="office-note only-en">The Korea office address is that given in the December 2026 agreements; the Egypt office is the Cairo office of AGLC (Intellectual Property &amp; Arbitration), KEDA's sister Egyptian law firm.</p>
+
+      <div class="office-maps reveal" id="officeMaps">
+        <article class="office-map">
+          <div class="office-map-head">
+            <h4 class="only-ko">한국 사무실 — 서울 마곡</h4>
+            <h4 class="only-en">Korea office — Magok, Seoul</h4>
+            <h4 class="only-ar" lang="ar" dir="rtl">مكتب كوريا — ماغوك، سيول</h4>
+            <p class="office-map-addr only-ko">서울특별시 강서구 마곡중앙6로 45, 660, A-612-F</p>
+            <p class="office-map-addr only-en">45 Magok Jungang 6-ro, Gangseo-gu, Seoul 660, A-612-F</p>
+            <p class="office-map-addr only-ar" lang="ar" dir="rtl">45 ماغوك جونغانغ 6-رو، كانغسو-غو، سيول 660، A-612-F</p>
+          </div>
+          <div class="office-map-frame">
+            <iframe src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EA%B0%95%EC%84%9C%EA%B5%AC+%EB%A7%88%EA%B3%A1%EC%A4%91%EC%95%996%EB%A1%9C+45&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="KEDA Korea office — Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <a class="office-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%A7%88%EA%B3%A1%EC%A4%91%EC%95%996%EB%A1%9C%2045" target="_blank" rel="noopener"><span class="only-ko">Google 지도에서 크게 보기</span><span class="only-en">Open in Google Maps</span><span class="only-ar" lang="ar">فتح في خرائط Google</span> <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="office-map">
+          <div class="office-map-head">
+            <h4 class="only-ko">이집트 카이로 현지 사무실 (AGLC)</h4>
+            <h4 class="only-en">Cairo office, Egypt (AGLC)</h4>
+            <h4 class="only-ar" lang="ar" dir="rtl">مكتب القاهرة، مصر (AGLC)</h4>
+            <p class="office-map-addr only-ko">51 Abdel Hamid Badawy Street, Sheraton Airport, Heliopolis, Cairo, Egypt</p>
+            <p class="office-map-addr only-en">51 Abdel Hamid Badawy Street, Sheraton Airport, Heliopolis, Cairo, Egypt</p>
+            <p class="office-map-addr only-ar" lang="ar" dir="rtl">51 Abdel Hamid Badawy Street, Sheraton Airport, Heliopolis, Cairo, Egypt — ٥١ شارع عبد الحميد بدوي، شيراتون المطار، مصر الجديدة، القاهرة</p>
+          </div>
+          <div class="office-map-frame">
+            <iframe src="https://maps.google.com/maps?q=51+Abdel+Hamid+Badawy+Street,+Sheraton+Airport,+Heliopolis,+Cairo,+Egypt&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="KEDA Cairo office (AGLC) — Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <a class="office-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=51+Abdel+Hamid+Badawy+Street%2C+Sheraton+Airport%2C+Heliopolis%2C+Cairo%2C+Egypt" target="_blank" rel="noopener"><span class="only-ko">Google 지도에서 크게 보기</span><span class="only-en">Open in Google Maps</span><span class="only-ar" lang="ar">فتح في خرائط Google</span> <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
 
       <div class="contact-grid reveal">
         <article class="contact-card">
@@ -2229,8 +2284,8 @@
         <h4 class="only-ko">사무실</h4><h4 class="only-en">Offices</h4>
         <p class="only-ko"><strong>한국</strong> 서울특별시 강서구 마곡중앙6로 45, 660, A-612-F</p>
         <p class="only-en"><strong>Korea</strong> 45 Magok Jungang 6-ro, Gangseo-gu, Seoul 660, A-612-F</p>
-        <p class="only-ko"><strong>이집트</strong> KEDA Egypt · Badr University in Cairo (BUC), Entertainment Area, Badr City, Cairo, Egypt</p>
-        <p class="only-en"><strong>Egypt</strong> KEDA Egypt · Badr University in Cairo (BUC), Entertainment Area, Badr City, Cairo, Egypt</p>
+        <p class="only-ko"><strong>이집트 카이로 현지 사무실 (AGLC)</strong> 51 Abdel Hamid Badawy Street, Sheraton Airport, Heliopolis, Cairo, Egypt</p>
+        <p class="only-en"><strong>Cairo Office, Egypt (AGLC)</strong> 51 Abdel Hamid Badawy Street, Sheraton Airport, Heliopolis, Cairo, Egypt</p>
         <p><a href="https://www.facebook.com/eKEDA.org/" target="_blank" rel="noopener">fb.com/eKEDA.org</a> · <a href="mailto:lionfeet@naver.com">lionfeet@naver.com</a> · www.ekeda.org</p>
       </div>
     </div>
@@ -2293,10 +2348,11 @@
   <audio id="rpAudio" preload="metadata" src="assets/audio/keda_reception_ko.mp3?v=20261223a"></audio>
 </aside>
 
-<script src="assets/js/i18n_ar_new.js?v=20270101a" defer></script>
+<script src="ebook/keda-ebook.js?v=20270101e" defer></script>
+<script src="assets/js/i18n_ar_new.js?v=20270101e" defer></script>
 <script src="assets/js/keda-extra-modals.js?v=20261226b" defer></script>
 <script src="assets/js/i18n_ar.js?v=20261226b" defer></script>
-<script src="assets/js/app.js?v=20261226b" defer></script>
+<script src="assets/js/app.js?v=20270101e" defer></script>
 <script src="assets/js/keda-extras.js?v=20261226b" defer></script>
 <script src="assets/js/keda-v2.js?v=20261226b" defer></script>
 <script src="assets/js/pwa.js?v=20261230a" defer></script>

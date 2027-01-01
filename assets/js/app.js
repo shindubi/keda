@@ -65,6 +65,8 @@
       arBtn.setAttribute('aria-pressed', lang === 'ar' ? 'true' : 'false');
     }
     if (window.KEDA_AR) window.KEDA_AR.apply(lang);
+    /* keep the KEDA e-book (flipbook) in step with the site language */
+    if (window.KEDA_BOOK && typeof window.KEDA_BOOK.setLang === 'function') window.KEDA_BOOK.setLang(lang);
     document.title = META[lang].title;
     if (metaDesc) metaDesc.setAttribute('content', META[lang].desc);
     applyImageAlts();
