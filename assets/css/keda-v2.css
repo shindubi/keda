@@ -369,6 +369,14 @@ html[lang="ar"] .hero .hero-title { font-size: clamp(22px, 3.8vw, 46px); line-he
 .pt-yt-badge { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(204, 20, 20, .94); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .02em; line-height: 1.5; box-shadow: 0 2px 10px rgba(0, 0, 0, .28); pointer-events: none; }
 .pt-yt-play { font-size: 10px; line-height: 1; }
 html[dir="rtl"] .pt-yt-badge { left: auto; right: 12px; }
+/* 2027-01-01: 파트너 카드 썸네일 우측 상단 공식 로고 배지 (아랍어 RTL은 좌측 상단) */
+.pt-logo-badge { position: absolute; right: 10px; top: 10px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; padding: 4px 7px; max-width: 48%; border-radius: 8px; background: rgba(255, 255, 255, .94); box-shadow: 0 2px 6px rgba(0, 0, 0, .18); pointer-events: none; }
+.pt-media .pt-logo-badge img { display: block; width: auto; height: 26px; max-width: 100%; object-fit: contain; transition: none; }
+.pt-media .pt-logo-badge img.pt-logo-invert { filter: brightness(0); }
+.pt-media:hover .pt-logo-badge img { transform: none; }
+html[dir="rtl"] .pt-logo-badge { right: auto; left: 10px; }
+@media (max-width: 640px) { .pt-media .pt-logo-badge img { height: 24px; } }
+
 .pt-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
 .pt-role { font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: var(--gold-600); }
 .pt-body h4 { margin: 6px 0 8px; font-size: 18px; font-weight: 800; line-height: 1.42; color: var(--navy-900); }
@@ -407,7 +415,7 @@ html[lang="ar"] .pt-group-head .kicker { text-transform: none; }
 .founding-episode-body p { font-size: 15px; line-height: 1.75; color: var(--ink-soft); }
 .founding-episode-body .v-kicker { display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-600); }
 .pt-alaa-block { margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--line); }
-.alaa-profile-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.alaa-profile-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: stretch; }
 .alaa-profile-figure { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); }
 .alaa-profile-figure img { width: 100%; height: auto; display: block; }
 .alaa-profile-figure figcaption { padding: 10px 14px; font-size: 13px; line-height: 1.5; color: var(--muted); }
@@ -418,6 +426,17 @@ html[dir="rtl"] .alaa-people { padding-left: 0; padding-right: 18px; }
 .alaa-meet-figure { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: #fff; }
 .alaa-meet-figure img { width: 100%; height: auto; display: block; }
 .alaa-meet-figure figcaption { padding: 10px 14px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+/* 2027-01-01: 좌측 프로필 카드와 우측 대표진·화상 협의 카드의 하단선을 정확히 맞춤(±1px).
+   데스크톱에서는 우측 내용을 절대 배치 컨테이너에 넣어 행 높이를 좌측 카드가 정하고,
+   우측 화상 이미지가 남은 높이를 채우되 비율은 유지(object-fit: cover)해 왜곡 없이 축소된다. */
+.alaa-profile-body { position: relative; min-height: 0; }
+.alaa-profile-inner { display: block; }
+@media (min-width: 861px) {
+  .alaa-profile-inner { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .alaa-meet-figure { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; width: 100%; max-width: 480px; }
+  .alaa-meet-figure img { flex: 1 1 auto; min-height: 0; height: 100%; width: 100%; object-fit: cover; object-position: center; }
+  .alaa-meet-figure figcaption { flex: none; }
+}
 @media (max-width: 860px) {
   .founding-episode, .alaa-profile-grid { grid-template-columns: 1fr; gap: 22px; }
 }
