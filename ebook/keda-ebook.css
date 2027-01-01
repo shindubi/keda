@@ -42,10 +42,14 @@
   display:inline-flex; align-items:center; gap:6px;
   padding:8px 14px; border-radius:8px; border:1px solid #c9d4e2; background:#fff;
   color:#1b3860; font-size:14px; font-weight:600; text-decoration:none; cursor:pointer;
-  transition:background .2s,box-shadow .2s; font-family:inherit;
+  transition:background .2s,box-shadow .2s; font-family:inherit; white-space:nowrap;
 }
 .kb-btn:hover{background:#f1f5fa; box-shadow:0 1px 4px rgba(15,45,90,.12);}
 .kb-btn svg{width:16px;height:16px;flex:0 0 auto;}
+.kb-btn .kb-ico{display:inline-flex; align-items:center; justify-content:center;}
+/* back-to-first-page button: faded and inert on page 1 */
+.kb-first:disabled{opacity:.4; cursor:default; background:#f4f7fb; box-shadow:none;}
+.kb-first:disabled:hover{background:#f4f7fb; box-shadow:none;}
 /* sound on/off toggle (page-turn sound) */
 .kb-snd{padding:8px 10px;}
 .kb-snd .kb-ico{display:inline-flex;align-items:center;justify-content:center;}
@@ -199,6 +203,29 @@
 .kb-curl:focus-visible{outline:none;}
 .keda-book[data-dir="rtl"] .kb-curl{right:auto; left:0; transform:scaleX(-1);}
 
+/* ---------- "back to first page" badge shown on the last page (sits on the folded corner) ---------- */
+.kb-restart{
+  position:absolute; right:14px; bottom:14px; z-index:10;
+  display:none; align-items:center; gap:7px;
+  padding:10px 18px 10px 15px; margin:0; border-radius:999px; cursor:pointer;
+  border:2px solid var(--kb-orange); background:rgba(14,58,117,.95); color:#fff;
+  font-family:inherit; font-size:15px; font-weight:800; letter-spacing:-.01em; line-height:1.1;
+  white-space:nowrap; box-shadow:0 6px 18px rgba(4,16,36,.42), 0 0 0 0 rgba(242,165,96,.6);
+  transition:background .2s, color .2s, transform .2s;
+  -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+  -webkit-tap-highlight-color:transparent;
+}
+.kb-restart.on{display:inline-flex; animation:kbRestartGlow 1.9s ease-in-out infinite;}
+.kb-restart .kb-ico{display:inline-flex; align-items:center; justify-content:center;}
+.kb-restart svg{width:18px; height:18px; display:block; flex:0 0 auto;}
+.kb-restart:hover{background:var(--kb-orange); color:#132a4d; transform:translateY(-1px);}
+.kb-restart:focus-visible{outline:3px solid rgba(242,165,96,.7); outline-offset:2px;}
+.keda-book[data-dir="rtl"] .kb-restart{right:auto; left:14px;}
+@keyframes kbRestartGlow{
+  0%,100%{box-shadow:0 6px 18px rgba(4,16,36,.42), 0 0 0 0 rgba(242,165,96,.6);}
+  55%{box-shadow:0 6px 18px rgba(4,16,36,.42), 0 0 0 7px rgba(242,165,96,0);}
+}
+
 /* first-visit hint (pulsing) — kept clear of the page-curl corner */
 .kb-hint{
   position:absolute; z-index:9; right:calc(var(--kb-curl) + 16px); bottom:14px;
@@ -271,10 +298,21 @@
   .kb-hint.gone{transform:translateX(-50%) translateY(8px);}
   .keda-book[data-dir="rtl"] .kb-hint{left:50%; right:auto;}
   .kb-tab{padding:8px 13px; font-size:14px;}
+  .kb-toolbar{gap:8px;}
+  .kb-tabs{align-self:flex-start;}
+  .kb-actions{gap:6px; flex-wrap:nowrap;}
+  .kb-btn{padding:7px 10px; font-size:13px; gap:4px;}
+  .kb-btn svg{width:15px; height:15px;}
+  .kb-snd{padding:7px 8px;}
+  .kb-fs{padding:7px 9px;}
+  .kb-fs .kb-txt{display:none;}      /* phones: fullscreen stays icon-only to keep one clean row */
+  .kb-restart{right:8px; bottom:8px; font-size:13px; padding:8px 13px 8px 10px; gap:5px; border-width:1.5px;}
+  .kb-restart svg{width:15px; height:15px;}
+  .keda-book[data-dir="rtl"] .kb-restart{left:8px; right:auto;}
   .kb-footer{gap:10px;}
   .kb-count{min-width:64px; font-size:14px;}
 }
 @media (prefers-reduced-motion:reduce){
   .kb-leaf{transition:opacity .25s linear;}
-  .kb-sheen.on, .kb-hint .kb-hint-ico{animation:none;}
+  .kb-sheen.on, .kb-hint .kb-hint-ico, .kb-restart.on{animation:none;}
 }

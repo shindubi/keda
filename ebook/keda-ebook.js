@@ -12,9 +12,9 @@
   var LANGS = ['ko', 'en', 'ar'];
   var PDF_CODE = { ko: 'KO', en: 'EN', ar: 'AR' };
   var STR = {
-    ko: { hint: '클릭해서 넘겨 보기', pdf: 'PDF 다운로드', full: '전체화면', exit: '화면 복귀', label: 'KEDA 소개 전자북', next: '다음 쪽', prev: '이전 쪽', sndOff: '페이지 넘김 소리 끄기', sndOn: '페이지 넘김 소리 켜기' },
-    en: { hint: 'Click to turn the page', pdf: 'Download PDF', full: 'Fullscreen', exit: 'Exit fullscreen', label: 'KEDA Introduction e-book', next: 'Next page', prev: 'Previous page', sndOff: 'Turn page-turn sound off', sndOn: 'Turn page-turn sound on' },
-    ar: { hint: 'انقر لقلب الصفحة', pdf: 'تحميل PDF', full: 'ملء الشاشة', exit: 'إنهاء ملء الشاشة', label: 'الكتاب الإلكتروني لتعريف KEDA', next: 'الصفحة التالية', prev: 'الصفحة السابقة', sndOff: 'إيقاف صوت قلب الصفحات', sndOn: 'تشغيل صوت قلب الصفحات' }
+    ko: { hint: '클릭해서 넘겨 보기', pdf: 'PDF 다운로드', full: '전체화면', exit: '화면 복귀', first: '처음으로', firstAria: '첫 페이지로 돌아가기', label: 'KEDA 소개 전자북', next: '다음 쪽', prev: '이전 쪽', sndOff: '페이지 넘김 소리 끄기', sndOn: '페이지 넘김 소리 켜기' },
+    en: { hint: 'Click to turn the page', pdf: 'Download PDF', full: 'Fullscreen', exit: 'Exit fullscreen', first: 'First page', firstAria: 'Back to the first page', label: 'KEDA Introduction e-book', next: 'Next page', prev: 'Previous page', sndOff: 'Turn page-turn sound off', sndOn: 'Turn page-turn sound on' },
+    ar: { hint: 'انقر لقلب الصفحة', pdf: 'تحميل PDF', full: 'ملء الشاشة', exit: 'إنهاء ملء الشاشة', first: 'الأولى', firstAria: 'العودة إلى الصفحة الأولى', label: 'الكتاب الإلكتروني لتعريف KEDA', next: 'الصفحة التالية', prev: 'الصفحة السابقة', sndOff: 'إيقاف صوت قلب الصفحات', sndOn: 'تشغيل صوت قلب الصفحات' }
   };
   var TABS = [['ko', '한국어'], ['en', 'English'], ['ar', 'العربية']];
 
@@ -24,6 +24,8 @@
   var ICO_PDF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>';
   var ICO_SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a4.5 4.5 0 0 1 0 7"/><path d="M18.6 5.4a8.5 8.5 0 0 1 0 13.2"/></svg>';
   var ICO_SND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>';
+  /* ↺ — return to the first page */
+  var ICO_FIRST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5V8H8"/></svg>';
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -60,6 +62,7 @@
       '<div class="kb-toolbar">' +
         '<div class="kb-tabs" role="tablist" aria-label="Language"></div>' +
         '<div class="kb-actions">' +
+          '<button type="button" class="kb-btn kb-first" disabled><span class="kb-ico">' + ICO_FIRST + '</span><span class="kb-txt"></span></button>' +
           '<a class="kb-btn kb-pdf" download><span class="kb-ico">' + ICO_PDF + '</span><span class="kb-txt"></span></a>' +
           '<button type="button" class="kb-btn kb-snd" aria-pressed="true"><span class="kb-ico kb-ico-on">' + ICO_SND_ON + '</span><span class="kb-ico kb-ico-off">' + ICO_SND_OFF + '</span></button>' +
           '<button type="button" class="kb-btn kb-fs"><span class="kb-ico">' + ICO_FULL + '</span><span class="kb-txt"></span></button>' +
@@ -79,6 +82,7 @@
           '<button type="button" class="kb-arrow kb-prev" aria-label="Previous page">' + CHEV_L + '</button>' +
           '<button type="button" class="kb-arrow kb-next" aria-label="Next page">' + CHEV_R + '</button>' +
           '<button type="button" class="kb-curl" aria-label="Next page"><span class="kb-curl-under" aria-hidden="true"></span><span class="kb-curl-flap" aria-hidden="true"></span></button>' +
+          '<button type="button" class="kb-restart"><span class="kb-ico">' + ICO_FIRST + '</span><span class="kb-txt"></span></button>' +
           '<div class="kb-hint"><span class="kb-hint-txt"></span><span class="kb-hint-ico">&#10148;</span></div>' +
         '</div>' +
       '</div>' +
@@ -91,6 +95,7 @@
     this.$tabs = q('.kb-tabs');
     this.$pdf = q('.kb-pdf'); this.$fs = q('.kb-fs'); this.$snd = q('.kb-snd');
     this.$curl = q('.kb-curl');
+    this.$first = q('.kb-first'); this.$restart = q('.kb-restart');
     this.$stage = q('.kb-stage'); this.$vp = q('.kb-viewport');
     this.$base = q('.kb-base'); this.$baseImg = q('.kb-base img');
     this.$under = q('.kb-under'); this.$underImg = q('.kb-under img');
@@ -122,6 +127,10 @@
     this.$prev.addEventListener('click', function (e) { e.stopPropagation(); self.prev(); });
     this.$next.addEventListener('click', function (e) { e.stopPropagation(); self.next(); });
 
+    /* back to page 1: toolbar button + last-page badge */
+    this.$first.addEventListener('click', function (e) { e.stopPropagation(); self.first(); });
+    this.$restart.addEventListener('click', function (e) { e.stopPropagation(); self.first(); });
+
     /* page-curl corner: click = turn to the next page (RTL mirrors to bottom-left) */
     this.$curl.addEventListener('click', function (e) { e.stopPropagation(); self.next(); });
 
@@ -130,7 +139,7 @@
 
     /* click zones: left / right thirds (direction aware) */
     this.$vp.addEventListener('click', function (e) {
-      if (e.target.closest('.kb-arrow') || e.target.closest('.kb-curl')) return;
+      if (e.target.closest('.kb-arrow') || e.target.closest('.kb-curl') || e.target.closest('.kb-restart')) return;
       var r = self.$vp.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width;
       var d = self.dir();
@@ -192,6 +201,12 @@
     this.$prev.setAttribute('aria-label', s.prev);
     this.$next.setAttribute('aria-label', s.next);
     this.$curl.setAttribute('aria-label', s.next);
+    this.$fs.setAttribute('aria-label', s.full);
+    this.$first.querySelector('.kb-txt').textContent = s.first;
+    this.$first.setAttribute('aria-label', s.firstAria);
+    this.$first.title = s.firstAria;
+    this.$restart.querySelector('.kb-txt').textContent = s.first;
+    this.$restart.setAttribute('aria-label', s.firstAria);
     this._applySoundUI();
     this._syncFsLabel();
     if (!initial) { this._showPage(); this._preload(); }
@@ -277,6 +292,9 @@
     /* no page left to curl towards on the last page */
     this.$curl.disabled = this.page >= this.total;
     this.$curl.classList.toggle('off', this.page >= this.total);
+    /* "back to first page": toolbar button (off on page 1) + badge on the last page */
+    this.$first.disabled = this.page <= 1;
+    this.$restart.classList.toggle('on', this.page >= this.total);
   };
 
   Kid.prototype._preload = function () {
@@ -366,7 +384,7 @@
 
     var done = false;
     function finish() {
-      if (done) return; done = true;
+      if (done || !self.flipping) return; done = true;
       leaf.removeEventListener('transitionend', finish);
       clearTimeout(fallback);
       self._finalize(target);
@@ -377,6 +395,15 @@
 
   Kid.prototype.next = function () { this._turn(1); };
   Kid.prototype.prev = function () { this._turn(-1); };
+
+  /* jump straight back to page 1 from anywhere, with the page-turn whoosh */
+  Kid.prototype.first = function () {
+    if (this.page <= 1) return;
+    this._hideHint();
+    this._playFlip();
+    if (this.flipping) this._finalize(1);
+    else this.go(1);
+  };
 
   Kid.prototype.state = function () { return { lang: this.lang, page: this.page, sound: this.soundOn }; };
 
