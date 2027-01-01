@@ -129,8 +129,8 @@ html[dir="rtl"] .f15-e11 li::before { left: auto; right: 0; }
 /* ---------- Leadership people cards ---------- */
 .people-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .person-card { display: grid; grid-template-columns: 176px 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
-.person-photo { background: linear-gradient(160deg, var(--gold-100), var(--sand-300)); display: grid; place-items: center; min-height: 178px; }
-.person-photo img { width: 100%; height: 100%; min-height: 178px; object-fit: cover; object-position: top center; }
+.person-photo { background: linear-gradient(180deg, var(--gold-100) 0%, var(--sand-300) 22%, var(--surface) 70%); display: flex; align-items: flex-start; justify-content: center; min-height: 178px; overflow: hidden; }
+.person-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: top center; }
 .p-mono { font-family: var(--font-serif); font-size: 54px; font-weight: 900; color: var(--ochre-600); }
 .person-body { padding: 16px 20px 16px; }
 .person-body .p-role { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--ochre-600); text-transform: uppercase; }
@@ -298,7 +298,8 @@ html[dir="rtl"] .reception-player { right: auto; left: 20px; }
   .f15-nums { grid-template-columns: repeat(2, 1fr); }
   .f15-e11 { grid-template-columns: 1fr; }
   .person-card { grid-template-columns: 120px 1fr; }
-  .person-photo, .person-photo img { min-height: 132px; }
+  .person-photo { min-height: 132px; }
+  .person-photo img { aspect-ratio: 3 / 4; }
   .bgm-player { left: 12px; bottom: 12px; max-width: calc(100vw - 150px); }
   .bgm-vol input[type="range"] { width: 48px; display: none; }
   .bgm-title { max-width: 96px; }
