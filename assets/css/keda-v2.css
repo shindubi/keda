@@ -376,6 +376,10 @@ html[dir="rtl"] .pt-yt-badge { left: auto; right: 12px; }
 .pt-video { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--gold-100, #f7eeda); font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--navy-900); }
 .pt-video .pt-yt-play { color: #c81414; margin-right: 6px; }
 html[dir="rtl"] .pt-video .pt-yt-play { margin-right: 0; margin-left: 6px; }
+.pt-body p.pt-fact { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; background: var(--gold-100, #f7eeda); font-size: 13px; font-weight: 800; line-height: 1.5; color: var(--navy-900); }
+.pt-media.pt-media-mono { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px; text-align: center; background: radial-gradient(circle at 22% 18%, #1d4bb0 0%, #0f2b6e 48%, #0a1b47 78%, #06122e 100%); }
+.pt-media-mono .pt-mono-code { font-family: var(--font-serif); font-size: clamp(32px, 3.4vw, 48px); font-weight: 800; letter-spacing: .05em; line-height: 1; color: var(--gold-300); }
+.pt-media-mono .pt-mono-name { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.5; color: rgba(255, 255, 255, .82); }
 .pt-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
 .pt-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--navy-900); font-size: 13px; font-weight: 800; line-height: 1.4; text-decoration: none; transition: background .2s, border-color .2s, color .2s; }
 .pt-link:hover { background: var(--gold-100); border-color: var(--gold-400); color: var(--navy-900); }
