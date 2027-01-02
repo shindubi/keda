@@ -441,6 +441,15 @@ html[dir="rtl"] .alaa-people { padding-left: 0; padding-right: 18px; }
 @media (max-width: 860px) {
   .founding-episode, .alaa-profile-grid { grid-template-columns: 1fr; gap: 22px; }
 }
+/* 2027-01-02: ALAA Consultancy 파트너 카드 대표(CEO) 인물사진 썸네일 · CEO 프로필 블록 */
+.pt-media.pt-media-ceo img { object-position: 50% 9%; }
+.alaa-ceo { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--line); }
+.alaa-ceo-figure { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); }
+.alaa-ceo-figure img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: top center; display: block; }
+.alaa-ceo-figure figcaption { padding: 10px 14px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.alaa-ceo-body h4 { margin: 2px 0 12px; font-size: 20px; color: var(--navy-900); }
+.alaa-ceo-body p { font-size: 14.5px; line-height: 1.75; color: var(--ink-soft); }
+@media (max-width: 640px) { .alaa-ceo { grid-template-columns: 1fr; gap: 16px; } .alaa-ceo-figure { max-width: 240px; } }
 
 /* ==========================================================================
    KEDA E-Book (trilingual flipbook) under the hero numbers +
