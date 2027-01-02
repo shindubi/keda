@@ -1,6 +1,6 @@
 /* KEDA 서비스 워커 — 네트워크 우선, 오프라인이면 캐시로 응답
    GitHub Pages 서브패스(/keda/)에서도 동작하도록 모든 경로는 상대 경로다. */
-var CACHE = 'keda-pwa-v8';
+var CACHE = 'keda-pwa-v9';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 var MAX_ENTRIES = 120;
 var MAX_BYTES = 2 * 1024 * 1024;

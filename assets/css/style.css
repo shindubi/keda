@@ -1106,3 +1106,10 @@ html[lang="ar"] .tag, html[lang="ar"] .notice-tag { white-space: normal; text-al
   .hero-badge { font-size: 12px; padding: 6px 12px 6px 7px; gap: 7px; }
   .hero-badge img { width: 20px; height: 20px; }
 }
+
+/* ---------- Egypt standing advisers band (org chart) ---------- */
+.org-egypt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; align-items: stretch; }
+.org-egypt-grid .org-node { height: 100%; }
+.org-node .node-photo.node-mono { width: 64px; height: 64px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 19px; font-weight: 800; letter-spacing: .05em; color: #fff; background: linear-gradient(160deg, var(--navy-900), #2a4a86); border: 2px solid var(--gold-300); margin-bottom: 2px; }
+.node-board-names { font-size: 12.5px; }
+@media (max-width: 920px) { .org-egypt-grid { grid-template-columns: 1fr; } }

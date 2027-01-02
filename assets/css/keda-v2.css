@@ -491,3 +491,8 @@ html[lang="ar"] .office-maps .only-ko { display: none !important; }
   .office-map { padding: 14px 14px 12px; }
   .office-map-frame { height: 210px; }
 }
+
+/* ---------- Person photo placeholder (no verified portrait yet) ---------- */
+.person-photo.ph-mono { align-items: center; justify-content: center; min-height: 235px; }
+.ph-mono .ph-mono-inner { width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 30px; font-weight: 800; letter-spacing: .05em; color: #fff; background: linear-gradient(160deg, var(--navy-900), #2a4a86); box-shadow: 0 6px 16px rgba(10, 27, 71, .2); }
+@media (max-width: 960px) { .person-photo.ph-mono { min-height: 160px; } .ph-mono .ph-mono-inner { width: 60px; height: 60px; font-size: 21px; } }
